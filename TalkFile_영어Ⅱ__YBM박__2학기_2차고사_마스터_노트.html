@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026학년도 2학기 2차고사 영어Ⅱ (YBM박) 마스터 노트</title>
+  <!-- Load Tailwind CSS for responsive layout and visual hierarchy -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & Noto Sans KR fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Key expression highlight markers */
+    .hl-yellow {
+      background-color: #FEF08A;
+      color: #0F172A;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* Interactive cloze pill for memorization mode */
+    .cloze-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 10px;
+      margin: 1px 2px;
+      border-radius: 7px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+      vertical-align: baseline;
+    }
+    .cloze-pill.masked {
+      background-color: #FEF9C3;
+      border: 1.5px solid #FACC15;
+      color: #854D0E;
+      font-size: 0.8rem;
+    }
+    .cloze-pill.masked:hover {
+      background-color: #FEF08A;
+    }
+    .cloze-pill.revealed {
+      background-color: #DCFCE7;
+      border: 1.5px solid #4ADE80;
+      color: #166534;
+    }
+
+    /* Hide scrollbars cleanly on horizontal filter strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Top Sticky Header & Controls -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-3">
+      <!-- Row 1: Title, Global Interlinear Toggle, Progress -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="shrink-0 inline-flex flex-col items-center justify-center bg-indigo-600 text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl leading-tight shadow-2xs">
+            <span>영어Ⅱ</span>
+            <span>2차고사</span>
+          </span>
+          <div>
+            <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
+              2026학년도 2학기 2차고사 영어Ⅱ (YBM박) 마스터 노트
+            </h1>
+            <p class="text-xs text-slate-500 mt-0.5">
+              지유 맞춤형 정리 · 학습지 20장(IMG_0400~IMG_0428) · 교과서 Lesson 2~4 · 10월 모의고사(21~24, 29~39) · 외부지문
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Global 1-line translation toggle -->
+          <button id="globalInterlinearBtn" onclick="toggleGlobalInterlinear()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100">
+            <span>🇰🇷</span>
+            <span id="globalInterlinearLabel">전체 한줄 해석 OFF</span>
+          </button>
+
+          <!-- Study progress indicator -->
+          <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
+            <span class="text-xs font-bold text-slate-600 whitespace-nowrap">학습 진도</span>
+            <div class="w-24 sm:w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <span id="progressText" class="text-xs font-extrabold text-indigo-600 whitespace-nowrap">0% (0/20)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Main Navigation Tabs -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="mainTabs">
+        <button onclick="switchTab('study')" data-tab="study"
+          class="tab-btn shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-2xs">
+          📖 시험안내 &amp; 지문정리
+        </button>
+        <button onclick="switchTab('clozeMemo')" data-tab="clozeMemo"
+          class="tab-btn shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+          🙈 빈칸 암기
+        </button>
+        <button onclick="switchTab('clozeTest')" data-tab="clozeTest"
+          class="tab-btn shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+          ✍️ 빈칸 테스트
+        </button>
+        <button onclick="switchTab('mcq')" data-tab="mcq"
+          class="tab-btn shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+          📝 객관식
+        </button>
+        <button onclick="switchTab('desc')" data-tab="desc"
+          class="tab-btn shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+          🖊️ 서술형
+        </button>
+      </div>
+
+      <!-- Row 3: Section/Category Filter Pills & Individual Sheet Pills -->
+      <div class="mt-2.5 pt-2 border-t border-slate-100 space-y-2">
+        <div id="groupFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        <div id="sheetFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="appMain" class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 space-y-6"></main>
+
+  <script>
+    // =========================================================================
+    // 1. All 20 Worksheets + October Mock Exam Scope (21~24, 29~39)
+    // =========================================================================
+    const WORKSHEETS = [
+      {
+        id: "img_0400",
+        code: "IMG_0400",
+        group: "시험안내",
+        pillLabel: "0400 · 시험안내",
+        title: "IMG_0400 · 2학기 2차고사 안내 (문항수·범위·서술형)",
+        subtitle: "선택형 22문항(55점) · 서술형 10문항(45점) · 교과서 12개 지문 · 10월 모의고사(21-24, 29-39) · 외부지문",
+        summary: {
+          gist: "2학년 영어Ⅱ 2학기 2차고사는 선택형 22문항(55점)과 서술형 10문항(45점)으로 출제되며, 교과서 주요 지문과 10월 모의고사(21-24, 29-39), 고1~고2 수준 외부지문 및 수업에서 다룬 내용 전체가 시험 범위이다.",
+          grammar: "서술형 10문항(45점)에서 해석, 단어배열, 어법, 조건부 영작이 출제되므로 문장 구조 분석과 핵심 구문 영작 연습이 필수적이다.",
+          vocab: "선택형: 교과서 18문항±, 10월 모의고사 3문항±, 외부지문 1문항 / 서술형: 교과서 9문제, 10월 모의고사 1문제"
+        },
+        examGuide: {
+          mcqSummary: "22문항 (55점) — 교과서 18문항± · 10월 모의고사 3문항± · 외부지문 1문항",
+          descSummary: "10문항 (45점) — 교과서 9문제(선택형과 범위 동일) · 10월 모의고사 1문제",
+          descTypes: "해석, 단어배열, 어법, 영작(주어진 단어 활용해서 조건에 맞게) 등",
+          extraGuide: "외부지문: 고등학교 1학년 ~ 2학년 수준 · \"아래 내용 말고도 배운 것 전부 다 범위라고 생각하시면 됩니다.\"",
+          textbookItems: [
+            "Unique Subscription Service Reflecting the Culture",
+            "Happiness Comes From Experiences",
+            "A Day of Pleasure at the National Museum",
+            "Describing a Graph",
+            "What Happens in Our Body?",
+            "Understanding the Disease",
+            "The Varied World of Viruses",
+            "The Spanish Flu Didn't Start in Spain",
+            "The Strange Mask of the Plague Doctor",
+            "For Teens, Energy Drinks May Have Harmful Side Effects",
+            "Your Cell Phone Is 10 Times Dirtier Than a Toilet Seat",
+            "The Guardian of the Blue Heart of the Planet"
+          ],
+          mockItems: "21 - 24, 29 - 39"
+        },
+        sentences: [
+          {
+            en: "The second semester final exam consists of [22 multiple-choice questions (55 points)] and [10 descriptive questions (45 points)].",
+            ko: "2학기 2차고사는 선택형 22문항(55점)과 서술형 10문항(45점)으로 구성된다."
+          },
+          {
+            en: "The scope includes [12 textbook readings], [October mock exam passages 21–24 and 29–39], and [Grade 1–2 level external passages], along with everything taught in class.",
+            ko: "시험 범위에는 12개 교과서 지문, 10월 모의고사 21~24번 및 29~39번 지문, 그리고 고1~고2 수준 외부지문과 수업 시간에 배운 모든 내용이 포함된다."
+          },
+          {
+            en: "Descriptive questions test [translation, word ordering, grammar, and English writing] using given words according to conditions.",
+            ko: "서술형 문제는 주어진 단어를 활용해 조건에 맞게 쓰는 해석, 단어배열, 어법, 영작 능력을 평가한다."
+          }
+        ]
+      },
+      {
+        id: "img_0401",
+        code: "IMG_0401",
+        group: "Lesson 2",
+        pillLabel: "0401 · 구독서비스 자판기",
+        title: "IMG_0401 · Unique Subscription Service Reflecting the Culture (p.53)",
+        subtitle: "일본의 수많은 자판기와 구독 서비스 확산 · 가주어/의미상 주어 · 현재완료 수동태 · allow A to B",
+        summary: {
+          gist: "일본은 높은 인건비로 인해 사람을 고용하기보다 자판기를 운영하는 것이 더 수익성이 있어 자판기 수요가 늘었고, 최근에는 월정액으로 음료를 이용할 수 있는 구독 서비스 자판기까지 도입되어 직장인들에게 인기를 얻고 있다.",
+          grammar: "① it's more profitable [for business owners] [to operate a machine than to hire a person] (가주어 it / 의미상 주어 for ~ / 진주어 to V 비교 병렬) ② subscription services [have been introduced] (현재완료 수동태) ③ allow A to B (A가 B하도록 하다)",
+          vocab: "known for (~로 알려진), wide variety of (매우 다양한), much more (훨씬 더 많은), cost savings (비용 절감), participating vending machines (참여 중인 자판기)"
+        },
+        sentences: [
+          {
+            en: "Japan is a country [known for] its huge number of vending machines and the wide variety of products [that can be purchased] from them.",
+            ko: "일본은 수많은 자판기와 그것들로부터 구매될 수 있는 매우 다양한 제품들로 알려진 나라이다."
+          },
+          {
+            en: "These machines sell ice cream, instant food, vegetables, stamps, and [much more].",
+            ko: "이 자판기들은 아이스크림, 즉석식품, 채소, 우표, 그리고 훨씬 더 많은 것들을 판다."
+          },
+          {
+            en: "[Since] wages in Japan are quite high, [it's more profitable for business owners to operate a machine than to hire a person].",
+            ko: "일본의 임금이 꽤 높기 때문에, 사업주들이 사람을 고용하는 것보다 기계를 운영하는 것이 더 수익성이 있다."
+          },
+          {
+            en: "[Thus], the demand for vending machines [has naturally increased].",
+            ko: "따라서 자판기에 대한 수요가 자연스럽게 증가해 왔다."
+          },
+          {
+            en: "Recently, subscription services [have been introduced] to vending machines, too.",
+            ko: "최근에 구독 서비스 또한 자판기에 도입되어 왔다."
+          },
+          {
+            en: "The services [allow people to pay] a certain amount of money per month [to get] their favorite drinks once a day from [participating] vending machines across the country.",
+            ko: "그 서비스들은 사람들이 전국에 참여하는 자판기로부터 하루에 한 번 자신이 가장 좋아하는 음료를 얻기 위해 매달 일정 금액을 지불할 수 있게 해 준다."
+          },
+          {
+            en: "It [has especially gained popularity] among office workers for its [convenience and cost savings] during their trips to work.",
+            ko: "그것은 출근길 동안의 편리함과 비용 절감 덕분에 특히 직장인들 사이에서 인기를 얻어 왔다."
+          }
+        ]
+      },
+      {
+        id: "img_0402",
+        code: "IMG_0402",
+        group: "Lesson 2",
+        pillLabel: "0402 · 경험의 행복 (1)",
+        title: "IMG_0402 · Happiness Comes From Experiences (p.53) [1]",
+        subtitle: "물건 구매 행복이 빨리 사라지는 세 가지 이유 · get used to vs. used to vs. be used to · even 비교급",
+        summary: {
+          gist: "물건을 살 때 얻는 행복은 물건 자체만큼 오래가지 않고 금방 사라지는데, 그 이유는 ① 새로운 소유물에 익숙해지기 때문이고, ② 기준을 계속 높이기 때문이며, ③ 타인과 자신을 비교하게 만들기 때문이다.",
+          grammar: "① get used to + N/V-ing (~에 익숙해지다) vs. used to + V (과거 습관) vs. be used to + V (~하기 위해 사용되다) ② [even] better one (비교급 강조) ③ stimulate humans [to compare] themselves with others (stimulate A to B)",
+          vocab: "conducted by (수행된), fade quickly (빠르게 희미해지다), norm (일반적인 기준/규범), raise the bar (기준을 높이다), thrill (열광시키다)"
+        },
+        sentences: [
+          {
+            en: "A long-term study [conducted by] Thomas Gilovich, a psychology professor at Cornell University, reached a powerful and clear conclusion: Don't spend your money on things.",
+            ko: "코넬 대학교 심리학 교수인 Thomas Gilovich가 수행한 장기 연구는 강력하고 명확한 결론에 도달했다: 물건을 사는 데 돈을 쓰지 마라."
+          },
+          {
+            en: "We assume that the happiness we get from buying something will last [as long as] the thing itself.",
+            ko: "우리는 무언가를 사는 것으로부터 얻는 행복이 그 물건 자체만큼 오래 지속될 것이라고 가정한다."
+          },
+          {
+            en: "But it's wrong. The trouble with things is that the happiness they provide [fades quickly].",
+            ko: "하지만 그것은 틀렸다. 물건의 문제는 그것들이 제공하는 행복이 빠르게 희미해진다는 것이다."
+          },
+          {
+            en: "There are three critical reasons for this.",
+            ko: "이것에는 세 가지 중요한 이유가 있다."
+          },
+          {
+            en: "First, we [get used to] new possessions.",
+            ko: "첫째, 우리는 새로운 소유물에 익숙해진다."
+          },
+          {
+            en: "[What once seemed novel and exciting] quickly becomes the norm.",
+            ko: "한때 새롭고 흥미로워 보였던 것이 빠르게 일반적인 기준이 된다."
+          },
+          {
+            en: "Second, we [keep raising the bar]. New purchases lead to new expectations.",
+            ko: "둘째, 우리는 기준을 계속 높인다. 새로운 구매는 새로운 기대로 이어진다."
+          },
+          {
+            en: "[As soon as] we get used to a new possession, we look for [an even better one].",
+            ko: "우리가 새로운 소유물에 익숙해지자마자, 우리는 훨씬 더 나은 것을 찾는다."
+          },
+          {
+            en: "Third, possessions [stimulate humans to compare] themselves with others.",
+            ko: "셋째, 소유물들은 인간이 자신을 다른 사람들과 비교하도록 자극한다."
+          },
+          {
+            en: "We buy a new car and are thrilled with it [until] a friend buys a better one, and there's always someone with a better one.",
+            ko: "우리는 새 차를 사고 친구가 더 나은 차를 살 때까지 그것에 열광하지만, 더 나은 것을 가진 사람은 항상 있다."
+          }
+        ]
+      },
+      {
+        id: "img_0403",
+        code: "IMG_0403",
+        group: "Lesson 2",
+        pillLabel: "0403 · 경험의 행복 (2)",
+        title: "IMG_0403 · Happiness Comes From Experiences (p.53) [2]",
+        subtitle: "경험이 더 오래가는 행복을 주는 이유 · not A but B · 정체성과 경험의 총합",
+        summary: {
+          gist: "경험은 물건보다 더 오래가는 행복을 주는데, 경험이 우리 정체성의 일부가 되기 때문이다. 물질적 물건은 우리와 분리되어 남지만, 우리의 경험은 곧 우리 자신의 일부이자 총합이다.",
+          grammar: "① We are [not] our possessions, [but] we are the accumulation ~ (not A but B) ② [nonetheless] (그럼에도 불구하고) vs. [On the other hand] (반면에)",
+          vocab: "longer lasting (더 오래 지속되는), accumulation (축적물), material goods (물질적 재화), separate from (분리된), the sum total of (~의 총합)"
+        },
+        sentences: [
+          {
+            en: "Gilovich and other researchers have found that experiences deliver [longer lasting] happiness than things.",
+            ko: "Gilovich와 다른 연구자들은 경험이 물건보다 더 오래 지속되는 행복을 가져다준다는 것을 발견했다."
+          },
+          {
+            en: "[That's because] experiences become a part of our identity.",
+            ko: "그것은 경험이 우리 정체성의 일부가 되기 때문이다."
+          },
+          {
+            en: "We are [not] our possessions, [but] we are the accumulation of everything we've seen, the things we've done, and the places we've been to.",
+            ko: "우리는 우리의 소유물이 아니라, 우리가 본 모든 것, 우리가 한 일들, 그리고 우리가 가 본 장소들의 축적물이다."
+          },
+          {
+            en: "\"Our experiences are a bigger part of ourselves than our material goods,\" says Gilovich.",
+            ko: "\"우리의 경험은 우리의 물질적 재화보다 우리 자신의 더 큰 부분입니다.\"라고 Gilovich는 말한다."
+          },
+          {
+            en: "\"You can really like your material stuff.",
+            ko: "\"당신은 물질적인 물건들을 정말 좋아할 수 있습니다."
+          },
+          {
+            en: "You can even think that part of your identity [is connected to] those things, but [nonetheless] they remain separate from you.",
+            ko: "당신은 심지어 당신의 정체성의 일부가 그 물건들과 연결되어 있다고 생각할 수도 있지만, 그럼에도 불구하고 그것들은 당신과 분리된 채로 남아 있습니다."
+          },
+          {
+            en: "[On the other hand], your experiences really are part of you.",
+            ko: "반면에, 당신의 경험은 진정으로 당신의 일부입니다."
+          },
+          {
+            en: "We are [the sum total of] our experiences.\"",
+            ko: "우리는 우리 경험의 총합입니다.\""
+          }
+        ]
+      },
+      {
+        id: "img_0404",
+        code: "IMG_0404",
+        group: "Lesson 2",
+        pillLabel: "0404 · 국립박물관 방문",
+        title: "IMG_0404 · A Day of Pleasure at the National Museum (p.58)",
+        subtitle: "복통과 비 오는 날을 이겨낸 박물관 관람 · fascinating vs. fascinated · 계속적 용법 which · make + O + V/형용사",
+        summary: {
+          gist: "복통과 폭우라는 악조건 속에서도 친구와의 약속을 지키기 위해 국립박물관을 방문한 필자는 흥미로운 전시 관람과 체험 활동, 식사, 그리고 비 온 뒤 무지개를 보며 풍요로운 하루를 보냈다.",
+          grammar: "① the exhibits were [fascinating], [filled with] history and knowledge (능동 감정분사 vs. 과거분사구) ② , [which made us feel excited] (계속적 용법 which + make + 목적어 + 동사원형 + 형용사) ③ To begin with / To make matters worse / To sum up",
+          vocab: "hesitant (망설이는), break the appointment (약속을 어기다), interactive section (체험 구역), enriching (풍요롭게 하는)"
+        },
+        sentences: [
+          {
+            en: "Today, my friend and I visited the National Museum.",
+            ko: "오늘 친구와 나는 국립박물관을 방문했다."
+          },
+          {
+            en: "[To begin with], I was hesitant at first because I had a stomachache, but I decided to go there [since] I didn't want [to break] the appointment with my friend.",
+            ko: "우선 먼저, 나는 복통이 있었기 때문에 처음에는 망설였지만, 친구와의 약속을 어기고 싶지 않았기 때문에 그곳에 가기로 결심했다."
+          },
+          {
+            en: "[To make matters worse], it was raining heavily.",
+            ko: "설상가상으로, 비가 세차게 내리고 있었다."
+          },
+          {
+            en: "To be honest, the exhibits were [fascinating], [filled with] history and knowledge.",
+            ko: "솔직히 말하면, 그 전시물들은 역사와 지식으로 가득 차 매우 매혹적이었다."
+          },
+          {
+            en: "We explored an exhibit on ancient Greek civilization. Next, we enjoyed artistic works of art.",
+            ko: "우리는 고대 그리스 문명에 관한 전시를 둘러보았다. 다음으로, 우리는 예술적인 미술 작품들을 즐겼다."
+          },
+          {
+            en: "We even created paintings in the interactive section, [which made us feel excited].",
+            ko: "우리는 체험 구역에서 그림을 그리기까지 했는데, 그것이 우리를 신 나게 느끼도록 만들었다."
+          },
+          {
+            en: "Later, we had nice sandwiches and watermelon juice at the museum restaurant.",
+            ko: "나중에 우리는 박물관 식당에서 맛있는 샌드위치와 수박 주스를 먹었다."
+          },
+          {
+            en: "When we left, we could see a rainbow after the rain.",
+            ko: "우리가 떠났을 때, 비가 그친 뒤 무지개를 볼 수 있었다."
+          },
+          {
+            en: "[To sum up], it was a wonderful and [enriching] experience for me.",
+            ko: "요약하자면, 그것은 나에게 멋지고 풍요롭게 해 주는 경험이었다."
+          }
+        ]
+      },
+      {
+        id: "img_0405",
+        code: "IMG_0405",
+        group: "Lesson 2",
+        pillLabel: "0405 · 도표 설명 (13~19세)",
+        title: "IMG_0405 · Describing a Graph (p.59) — 주말·공휴일 청소년 활동",
+        subtitle: "모의고사 25번 도표 유형 연습 · 동명사 단수취급 · 보어 도치 · a few vs. few · spend + 시간 + V-ing",
+        summary: {
+          gist: "주말과 공휴일에 13~19세 한국 청소년들은 TV/DVD 시청(83.5%)과 컴퓨터 게임/인터넷 서핑(66.7%)에 가장 많은 시간을 쓰며, 취미·자기계발(25.4%), 스포츠(12.2%), 공연 관람(10.9%), 여행(5%) 순으로 나타나 여가 균형 프로그램이 필요하다.",
+          grammar: "① [watching TV or DVDs is ranked] / [Following closely is playing ~] (동명사 단수취급 및 보어 도치 수일치) ② [only a few teens] (a few + 가산복수명사 = 몇몇의) ③ spend a lot of time [watching] ~, [which reduces] ~",
+          vocab: "be ranked (순위를 차지하다), personal growth (개인적 성장), leisure activities (여가 활동), balance (균형을 맞추다)"
+        },
+        sentences: [
+          {
+            en: "The above graph shows [what Korean teenagers aged 13 to 19 do] on weekends and holidays.",
+            ko: "위 그래프는 주말과 공휴일에 13세에서 19세 사이의 한국 청소년들이 무엇을 하는지를 보여준다."
+          },
+          {
+            en: "To begin with, [watching TV or DVDs is ranked] the highest with 83.5%.",
+            ko: "우선 먼저, TV나 DVD를 시청하는 것이 83.5%로 가장 높은 순위를 차지한다."
+          },
+          {
+            en: "[Following closely is playing computer games or Internet surfing] with 66.7%.",
+            ko: "그 뒤를 바짝 따르는 것은 66.7%인 컴퓨터 게임이나 인터넷 서핑을 하는 것이다."
+          },
+          {
+            en: "Hobbies or self-development activities rank third, [indicating that] teens are also interested in personal growth.",
+            ko: "취미나 자기계발 활동이 3위를 차지하며, 이는 십 대들이 개인적 성장에도 관심이 있음을 나타낸다."
+          },
+          {
+            en: "Participating in sports follows with 12.2%, and watching arts or cultural performances comes next with 10.9%.",
+            ko: "스포츠 참여가 12.2%로 뒤를 잇고, 예술이나 문화 공연 관람이 10.9%로 그다음에 온다."
+          },
+          {
+            en: "Traveling ranks the lowest with only 5%, indicating that [only a few teens] go on trips.",
+            ko: "여행은 단 5%로 가장 낮은 순위를 차지하며, 이는 여행을 가는 십 대는 소수에 불과함을 나타낸다."
+          },
+          {
+            en: "To conclude, many students [spend a lot of time watching] TV or DVDs, playing computer games or Internet surfing, [which reduces] their participation in other activities.",
+            ko: "결론적으로, 많은 학생들이 TV나 DVD를 시청하고, 컴퓨터 게임이나 인터넷 서핑을 하는 데 많은 시간을 보내며, 이는 다른 활동에 대한 그들의 참여를 줄인다."
+          },
+          {
+            en: "There is a need for programs [to balance] their leisure activities.",
+            ko: "그들의 여가 활동에 균형을 맞추기 위한 프로그램의 필요가 있다."
+          }
+        ]
+      },
+      {
+        id: "img_0406",
+        code: "IMG_0406",
+        group: "Lesson 3",
+        pillLabel: "0406 · Get Ready & Listen",
+        title: "IMG_0406 · Living with Viruses: A. Get Ready & B. Listen and Understand (p.68-69)",
+        subtitle: "감기·독감·전염병 상식 & 면역 체계의 콧물·발열 작용과 면역력 강화 습관",
+        summary: {
+          gist: "재채기 한 번에 최대 10만 개의 세균이 퍼질 수 있으며, 아플 때 생기는 콧물(세균 씻어냄)과 발열(정상 체온 이상에서 바이러스·박테리아 생존 억제)은 면역 체계가 작동하는 반응이고, 건강한 식단·규칙적 운동·스트레스 관리·충분한 수면으로 면역력을 높일 수 있다.",
+          grammar: "① [fewer colds than adults] (가산명사 비교 fewer) ② [the same virus as the common cold] (the same A as B) ③ help [fight] against germs [causing diseases] ④ have to do with ~ (~와 관련이 있다)",
+          vocab: "100,000 (one hundred thousand), runny nose (콧물), immune system (면역 체계), boost (강화하다, 높이다)"
+        },
+        sentences: [
+          {
+            en: "A single sneeze can spray [100,000] germs into the air, and infectious diseases are most commonly spread by breathing in viruses.",
+            ko: "한 번의 재채기가 공기 중에 10만 개의 세균을 뿌릴 수 있으며, 전염병은 바이러스를 들이마심으로써 가장 흔히 퍼진다."
+          },
+          {
+            en: "Young children have [fewer] colds than adults on average, and the flu is [the same] virus [as] the common cold, but with more severe symptoms.",
+            ko: "어린아이들은 평균적으로 성인보다 감기에 덜 걸리며, 독감은 감기와 같은 바이러스이지만 더 심각한 증상을 동반한다."
+          },
+          {
+            en: "The immune system is the body system [that helps fight] against germs [causing diseases].",
+            ko: "면역 체계는 질병을 유발하는 세균과 맞서 싸우는 것을 돕는 신체 체계이다."
+          },
+          {
+            en: "When you're sick, your body produces more liquid inside your nose [to wash] the germs away, and heats up [because] viruses or bacteria cannot survive above the normal body temperature.",
+            ko: "아플 때 몸은 세균을 씻어내기 위해 코 안에 더 많은 액체를 만들어 내고, 바이러스나 박테리아가 정상 체온 이상에서 생존할 수 없기 때문에 열이 난다."
+          },
+          {
+            en: "To boost your immune system, eat a healthy diet, get regular exercise, manage your stress levels, and get enough sleep.",
+            ko: "면역 체계를 강화하려면 건강한 식단을 먹고, 규칙적인 운동을 하며, 스트레스 수치를 관리하고, 충분한 수면을 취하라."
+          }
+        ]
+      },
+      {
+        id: "img_0407",
+        code: "IMG_0407",
+        group: "Lesson 3",
+        pillLabel: "0407 · 알레르기 팟캐스트",
+        title: "IMG_0407 · C. Understand Deeply and Think Critically (Allergy Podcast, p.69)",
+        subtitle: "알레르기의 정의·알레르겐·증상 및 음식 알레르기 예방법",
+        summary: {
+          gist: "알레르기는 보통 해롭지 않은 물질에 대한 비정상적인 면역 반응으로 재채기·가려움·호흡 곤란을 일으킬 수 있으며, 음식 알레르기에는 주사나 일반 약물이 듣지 않으므로 알레르기 유발 식품을 피하고 식품 라벨의 성분을 확인해야 한다.",
+          grammar: "① give [you] [simple information on] ~ (수여동사 간목+직목) ② make you [sneeze, itch, or even have trouble breathing] (make + O + 동사원형, have trouble V-ing) ③ suggest [avoiding allergens] (suggest + V-ing)",
+          vocab: "harmless (해롭지 않은), allergens (알레르기 유발 물질), relieve (완화하다), work (효과가 있다), ingredients (성분)"
+        },
+        sentences: [
+          {
+            en: "An allergy means an abnormal immune system reaction to things [that are usually harmless].",
+            ko: "알레르기는 보통 해롭지 않은 것들에 대한 비정상적인 면역 체계 반응을 의미한다."
+          },
+          {
+            en: "These things [that cause an allergy], like foods, plants, or medicines, are called [allergens].",
+            ko: "음식, 식물, 또는 약물과 같이 알레르기를 유발하는 이러한 것들은 알레르기 유발 물질이라고 불린다."
+          },
+          {
+            en: "Allergens can [make you sneeze, itch, or even have trouble breathing].",
+            ko: "알레르기 유발 물질은 여러분이 재채기를 하거나, 가렵거나, 심지어 호흡하는 데 어려움을 겪게 만들 수 있다."
+          },
+          {
+            en: "Doctors might suggest [avoiding allergens], give you medicine, or recommend allergy shots, but shots and most medicines [don't work] for food allergies.",
+            ko: "의사들은 알레르기 유발 물질을 피하라고 제안하거나, 약을 주거나, 알레르기 주사를 권할 수도 있지만, 주사와 대부분의 약물은 음식 알레르기에는 효과가 없다."
+          },
+          {
+            en: "If you have food allergies, [make sure] you don't eat any foods [you're allergic to], and always read food labels [to check] the ingredients.",
+            ko: "음식 알레르기가 있다면 알레르기가 있는 어떤 음식도 먹지 않도록 확실히 하고, 성분을 확인하기 위해 항상 식품 라벨을 읽어라."
+          }
+        ]
+      },
+      {
+        id: "img_0408",
+        code: "IMG_0408",
+        group: "Lesson 3",
+        pillLabel: "0408 · 질병 정의 & 경고",
+        title: "IMG_0408 · Understanding the Disease: A. Give a Definition (p.70) & B. Give a Warning (p.71)",
+        subtitle: "의학 핵심 용어 정의 & 감염병 예방을 위해 피해야 할 행동",
+        summary: {
+          gist: "질병·면역 관련 핵심 용어(symptom, antibiotics, immunity, fever, virus, allergy, vaccine, cell, flu)의 정의를 익히고, 감기나 독감 등 전염병 예방을 위해 감염자와 접촉한 뒤 얼굴을 만지지 않도록 주의해야 한다.",
+          grammar: "① medicines [used to treat] bacterial infections (과거분사구 후치 수식) ② a condition [in which] you have a very high temperature / a condition [when] ~ ③ [what to avoid] (의문사+to부정사)",
+          vocab: "symptom (증상), antibiotics (항생제), immunity (면역), resist (저항하다), close contact (밀접 접촉)"
+        },
+        sentences: [
+          {
+            en: "A [symptom] is something your body does or feels caused by a disease, and [antibiotics] are medicines [used to treat] bacterial infections.",
+            ko: "증상은 질병에 의해 유발되어 몸이 보이거나 느끼는 무언가이고, 항생제는 세균 감염을 치료하기 위해 사용되는 약물이다."
+          },
+          {
+            en: "[Immunity] is the body's ability to resist infections, a [fever] is a condition [in which] you have a high temperature, and a [virus] is a tiny piece of organic material that can cause diseases.",
+            ko: "면역은 감염에 저항하는 신체의 능력이고, 발열은 높은 체온을 보이는 상태이며, 바이러스는 질병을 유발할 수 있는 아주 작은 유기물 조각이다."
+          },
+          {
+            en: "An [allergy] is a strong defense reaction, a [vaccine] stimulates the immune system, a [cell] is the smallest independent part of a living thing, and the [flu] causes fever and headache.",
+            ko: "알레르기는 강한 방어 반응이고, 백신은 면역 체계를 자극하며, 세포는 살아 있는 것의 가장 작은 독립적 부분이고, 독감은 발열과 두통을 유발한다."
+          },
+          {
+            en: "To prevent an infectious disease, [make sure] you don't touch your face after close contact with people [who have a cold or the flu].",
+            ko: "전염병을 예방하려면 감기나 독감에 걸린 사람들과 밀접 접촉한 후에 얼굴을 만지지 않도록 하라."
+          },
+          {
+            en: "Viruses on your hands can get into your eyes, nose, or mouth and make you sick.",
+            ko: "손에 있는 바이러스가 눈, 코, 또는 입으로 들어가 여러분을 아프게 만들 수 있다."
+          }
+        ]
+      },
+      {
+        id: "img_0409",
+        code: "IMG_0409",
+        group: "Lesson 3",
+        pillLabel: "0409 · 경고 & Before Reading",
+        title: "IMG_0409 · Understanding the Disease (cont.) & Before Reading (p.72)",
+        subtitle: "면역력 저하 습관 경고 · 바이러스의 발견과 크기 비교 · 핵심 단어 4선",
+        summary: {
+          gist: "수면 부족이나 운동 거르기를 피해야 면역력 저하를 막을 수 있고, 1892년 Dmitri Ivanovsky에 의해 발견된 바이러스는 박테리아보다 약 10배, 일반 세포보다 적어도 100배 더 작다.",
+          grammar: "① skip [exercising] / [is likely to get] infections ② [Nobody knew me until] the 18th century ③ [so tiny that] ~ (너무 ~해서 …하다) ④ [10 times smaller than] / [at least 100 times smaller than] (배수사 + 비교급 + than)",
+          vocab: "evolution [èvəlúːʃən] (진화), fetus [fíːtəs] (태아), pandemic [pændémik] (유행병), genome [dʒíːnoum] (유전체/게놈)"
+        },
+        sentences: [
+          {
+            en: "Avoid bad habits [that weaken] your immune system—do not get too little sleep or [skip exercising], because a weakened immune system [is likely to] get infections more frequently.",
+            ko: "면역 체계를 약화시키는 나쁜 습관을 피하라—잠을 너무 적게 자거나 운동을 거르지 마라. 약화된 면역 체계는 더 자주 감염될 가능성이 높기 때문이다."
+          },
+          {
+            en: "[Nobody knew me until] the 18th century, and I [was discovered] by Dmitri Ivanovsky in 1892 as an infectious particle smaller than bacteria.",
+            ko: "18세기까지 아무도 나를 알지 못했고, 나는 1892년 Dmitri Ivanovsky에 의해 박테리아보다 작은 감염성 입자로 발견되었다."
+          },
+          {
+            en: "I'm [so tiny that] people can only see me with powerful microscopes, about [10 times smaller than] a typical bacterium and at least [100 times smaller than] a regular cell.",
+            ko: "나는 너무 작아서 사람들이 강력한 현미경으로만 볼 수 있으며, 일반적인 박테리아보다 약 10배, 일반 세포보다 적어도 100배 더 작다."
+          },
+          {
+            en: "Key terms: [evolution] (진화), [fetus] (태아), [pandemic] (유행병), and [genome] (유전체/DNA 지시 정보 전체).",
+            ko: "핵심 용어: 진화(evolution), 태아(fetus), 유행병(pandemic), 유전체(genome, DNA 지시 정보 전체)."
+          }
+        ]
+      },
+      {
+        id: "img_0410",
+        code: "IMG_0410",
+        group: "Lesson 3",
+        pillLabel: "0410 · 바이러스와 대유행 (1)",
+        title: "IMG_0410 · The Varied World of Viruses (p.73-79) [1]",
+        subtitle: "바이러스의 대유행과 야생동물 접촉 · is estimated to have p.p. · allow A to B · prevent A from V-ing",
+        summary: {
+          gist: "바이러스가 고통만 주려고 존재하는 것은 아니지만 1918년 스페인 독감·천연두·COVID-19 등은 막대한 인명 피해를 냈고, 산업화와 기후 변화로 야생동물이 서식지를 벗어나면서 바이러스의 인간 감염 기회가 늘어나고 있다.",
+          grammar: "① [is estimated to have killed] (본동사 시제보다 이전 시점 → to have p.p.) ② allow new viruses [to enter] human bodies ③ [prevented] animal viruses [from infecting] humans (= keep/stop/prohibit/ban/block/hinder/deter A from V-ing)",
+          vocab: "solely (오로지), claim the lives of (목숨을 앗아가다), prior immunity (사전의 면역력), natural barriers (자연적 방해물), original habitats (원래의 서식지)"
+        },
+        sentences: [
+          {
+            en: "It appears [that viruses exist] [solely to bring] suffering to humanity.",
+            ko: "바이러스가 오로지 인류에게 고통을 가져오기 위해서만 존재하는 것처럼 보인다."
+          },
+          {
+            en: "The 1918 influenza pandemic [is estimated to have killed] 50 to 100 million people, and smallpox claimed the lives of a further 200 million people in the 20th century alone.",
+            ko: "1918년 인플루엔자 대유행은 5천만에서 1억 명의 목숨을 앗아간 것으로 추정되며, 천연두는 20세기에만 추가로 2억 명 이상의 목숨을 앗아갔다."
+          },
+          {
+            en: "The recent COVID-19 pandemic has taken several million lives, [affecting] almost every aspect of human life worldwide.",
+            ko: "최근의 COVID-19 대유행은 수백만 명의 목숨을 앗아가며 전 세계적으로 인간 삶의 거의 모든 측면에 영향을 미쳤다."
+          },
+          {
+            en: "Outbreaks of viral diseases are frequently linked to contact with wild animals, and such contacts [allow new viruses to enter] human bodies [that have no prior immunity] to them.",
+            ko: "바이러스성 질병의 발병은 야생동물과의 접촉과 흔히 연관되며, 그러한 접촉은 그에 대한 사전 면역력이 없는 인체에 새로운 바이러스가 침투하도록 허용한다."
+          },
+          {
+            en: "Historically, natural barriers such as mountains and forests [prevented] animal viruses [from infecting] humans, but industrialization and climate change have pushed wild animals out of their original habitats.",
+            ko: "역사적으로 산과 숲 같은 자연적 방해물이 동물 바이러스가 인간을 감염시키는 것을 막았지만, 산업화와 기후 변화가 일부 야생동물을 원래 서식지 밖으로 내몰았다."
+          }
+        ]
+      },
+      {
+        id: "img_0411",
+        code: "IMG_0411",
+        group: "Lesson 3",
+        pillLabel: "0411 · 바이러스와 대유행 (2)",
+        title: "IMG_0411 · The Varied World of Viruses (p.73-79) [2] — Keepers of the Earth",
+        subtitle: "인간·야생동물 접촉 증가와 지구의 수호자(Keepers of the Earth)로서의 바이러스 · what절 강조",
+        summary: {
+          gist: "인간과 야생동물의 접촉 증가로 미래 팬데믹 우려가 있지만, 바이러스가 늘 해로운 것만은 아니다. 덜 알려졌지만 바이러스는 지구 생명 유지에 중요한 역할을 하며 세균과 곤충 개체수의 주요 조절자로 기능한다.",
+          grammar: "① have [resulted in] an increase in ~ (~을 초래하다) ② [What is less commonly known] is [that viruses play crucial roles in supporting much of life on Earth] ③ [What they do know] (동사 know 강조의 do) ④ on their own (스스로)",
+          vocab: "crucial roles (중요한 역할), sustain (지탱하다), primary regulators (주요 조절자), reproductive functions (생식 기능), multiply (증식하다/번식하다)"
+        },
+        sentences: [
+          {
+            en: "These changes have [resulted in] an increase in interactions between human and wild animals, [meaning] more opportunities for the viruses present in wild animals [to spread] to humans.",
+            ko: "이러한 변화는 인간과 야생동물 사이의 상호작용 증가를 초래했으며, 이는 야생동물에 존재하는 바이러스가 인간에게 전염될 더 많은 기회를 의미한다."
+          },
+          {
+            en: "This is the primary reason for scientists' concern that pandemics may increase in the future, yet is the virus truly a harmful presence to humans? Not necessarily.",
+            ko: "이것이 미래에 대유행이 증가할 수 있다는 과학자들의 우려의 주된 이유이지만, 바이러스가 인간에게 정말로 해로운 존재일까? 꼭 그렇지는 않다."
+          },
+          {
+            en: "[What is less commonly known] is [that viruses play crucial roles in supporting much of life on Earth].",
+            ko: "덜 흔히 알려진 것은 바이러스가 지구상 생명체의 많은 부분을 지탱하는 데 중요한 역할을 한다는 것이다."
+          },
+          {
+            en: "Researchers have only recently begun investigating the viruses [that sustain us and the planet] instead of just those [that harm us], so scientists have much more to learn than they currently know.",
+            ko: "연구자들은 우리에게 해를 끼치는 바이러스만이 아니라 우리와 지구를 지탱하는 바이러스를 조사하기 시작한 지 얼마 되지 않았으므로, 과학자들은 현재 아는 것보다 배워야 할 것이 훨씬 더 많다."
+          },
+          {
+            en: "[What they do know] is [that viruses act as the primary regulators of bacterial and insect populations], and since they lack reproductive functions on their own, they steal those of other organisms [to multiply].",
+            ko: "그들이 확실히 아는 것은 바이러스가 세균과 곤충 개체수의 주요 조절자로 작용한다는 것이며, 스스로 생식 기능이 없기 때문에 증식하기 위해 다른 유기체의 생식 기능을 빼앗는다."
+          }
+        ]
+      },
+      {
+        id: "img_0412",
+        code: "IMG_0412",
+        group: "Lesson 3",
+        pillLabel: "0412 · 산소 공급과 개체수 조절",
+        title: "IMG_0412 · The Varied World of Viruses (p.73-79) [3]",
+        subtitle: "박테리아 감염·플랑크톤 먹이공급·산소 생산 · make it impossible for A to B",
+        summary: {
+          gist: "바이러스는 특정 세균의 과도한 증식을 막고, 바이러스에 감염되어 죽은 세균에서 나온 영양분은 해양 플랑크톤의 먹이가 되어 지구 산소의 약 절반을 생산하게 하므로 바이러스가 없다면 인류 생존이 어려워진다.",
+          grammar: "① help viruses [control] the excessive growth of certain bacteria ② [The greater significance of viruses infecting bacteria] is [that ~] ③ [Without] viruses, the lack of oxygen [would make it impossible for humans to survive] (가목적어 it / 진목적어 to survive / 의미상 주어 for humans)",
+          vocab: "multiply (증식하다), excessive growth (과도한 증가), plankton (플랑크톤), nutrients (영양분), regulate (조절하다)"
+        },
+        sentences: [
+          {
+            en: "When a virus continues [to multiply] inside bacteria, the bacteria eventually die, and the newly produced viruses [go on to infect] other bacteria.",
+            ko: "바이러스가 세균 내부에서 계속 증식할 때, 그 세균은 결국 죽고 새로 생성된 바이러스는 이어서 다른 세균을 감염시킨다."
+          },
+          {
+            en: "This whole process [helps viruses control] the excessive growth of certain bacteria, and its greater significance is [that they play a vital role in supplying oxygen to our planet].",
+            ko: "이 전체 과정은 바이러스가 특정 세균의 과도한 증가를 조절하도록 돕고, 바이러스가 세균을 감염시키는 것의 더 큰 중요성은 그것들이 우리 지구에 산소를 공급하는 데 핵심적인 역할을 한다는 것이다."
+          },
+          {
+            en: "About half of the oxygen on Earth is produced by plankton in the oceans, and the primary food source for these plankton is nutrients [released] from bacteria [killed by viral infections].",
+            ko: "지구상 산소의 약 절반은 바다의 플랑크톤에 의해 생산되며, 이 플랑크톤의 주요 먹이 공급원은 바이러스 감염으로 죽은 세균에서 방출된 영양분이다."
+          },
+          {
+            en: "If viruses did not infect and kill bacteria, there would be no bacterial remains, [leading to] a lack of plankton, and without plankton, half of Earth's oxygen would disappear.",
+            ko: "만약 바이러스가 세균을 감염시켜 죽이지 않는다면 세균 잔해가 없어 플랑크톤 부족으로 이어질 것이고, 플랑크톤이 없다면 지구 산소의 절반이 사라질 것이다."
+          },
+          {
+            en: "In short, [without] viruses, the lack of oxygen [would make it impossible for humans to survive], and insect species populations are also [regulated] by viruses.",
+            ko: "요약하자면, 바이러스가 없다면 산소 부족이 인간이 생존하는 것을 불가능하게 만들 것이며, 곤충 종의 개체수 역시 바이러스에 의해 조절된다."
+          }
+        ]
+      },
+      {
+        id: "img_0413",
+        code: "IMG_0413",
+        group: "Lesson 3",
+        pillLabel: "0413 · 진화의 조력자(태반·유전자)",
+        title: "IMG_0413 · The Varied World of Viruses (p.73-79) [4] — Helpers of Evolution",
+        subtitle: "곤충 개체수 균형 & 진화의 조력자로서의 바이러스 · 태반(placenta)과 유전체(genome)",
+        summary: {
+          gist: "곤충 개체수를 조절해 다른 곤충과 먹이 사슬의 균형을 유지하는 바이러스는 '진화의 조력자(Helpers of Evolution)'이기도 하다. 바이러스 DNA가 숙주 유전체에 삽입되어 진화에 기여하며, 포유류의 태반 발달에도 중요한 역할을 한다.",
+          grammar: "① [This (in turn) creates room for other types of insects to flourish] (to flourish: room 수식 형용사적 용법) ② [the viral DNA may be passed down to the host's offspring] (수동태) ③ help the fetus [grow] securely inside its mother's body",
+          vocab: "in turn (그 결과/차례로), flourish (번성하다), insertion (삽입), genome (유전체), placenta (태반)"
+        },
+        sentences: [
+          {
+            en: "When a specific insect increases excessively, viruses that infect those insects also increase, [reducing] their numbers and [creating room for other types of insects to flourish].",
+            ko: "특정 곤충이 과도하게 증가할 때 그 곤충들을 감염시키는 바이러스도 증가하여, 그들의 수를 줄이고 다른 종류의 곤충들이 번성할 여지를 만든다."
+          },
+          {
+            en: "Considering the chain of food in nature, it would not be difficult [to assume] that viruses fulfill important functions in [regulating] other species.",
+            ko: "자연의 먹이 사슬을 고려할 때, 바이러스가 다른 종을 조절하는 데 중요한 기능을 수행한다고 가정하기는 어렵지 않다."
+          },
+          {
+            en: "Another less recognized role of viruses is their contribution to the evolution of life on Earth.",
+            ko: "바이러스의 덜 인식된 또 다른 역할은 지구상 생명체의 진화에 대한 그들의 기여이다."
+          },
+          {
+            en: "When a virus infects a reproductive cell of its host, the viral DNA [may be passed down to] the host's offspring, and the insertion of new DNA into genomes is a significant mechanism of evolution.",
+            ko: "바이러스가 숙주의 생식 세포를 감염시킬 때 바이러스 DNA가 숙주의 자손에게 전달될 수 있으며, 유전체로의 새로운 DNA 삽입은 진화의 중요한 메커니즘이다."
+          },
+          {
+            en: "[Without] viruses, the evolutionary potential for all life on the planet [would be impacted], and one example is their role in the development of the placenta in mammals, which [helps the fetus grow] securely.",
+            ko: "바이러스가 없다면 지구상 모든 생명체의 진화적 잠재력이 영향을 받을 것이며, 한 예로 포유류의 태반 발달에서의 역할이 있는데 태반은 태아가 안전하게 성장하도록 돕는다."
+          }
+        ]
+      },
+      {
+        id: "img_0414",
+        code: "IMG_0414",
+        group: "Lesson 3",
+        pillLabel: "0414 · 태반 진화 & 치료제 가능성",
+        title: "IMG_0414 · The Varied World of Viruses (p.73-79) [5] — Means for Cures",
+        subtitle: "태반의 진화적 이점과 유전자 치료·암 치료 기회 · to have p.p. · 장소 부사구 도치",
+        summary: {
+          gist: "태반은 영양분·산소 교환과 태아 보호를 가능하게 하여 포유류가 새끼를 뱃속에 안전히 품고 이동하게 했으며, 고대 바이러스가 이 핵심 기관 발달에 관여한 것으로 보고된다. 나아가 바이러스는 유전자 치료와 암 치료의 새로운 기회를 연다.",
+          grammar: "① have been reported [to have served a key function] (완료부정사 to have p.p.) ② [Of notable interest are [the areas of gene therapy and cancer treatment]] (전치사구 강조 도치: 동사 are + 주어 the areas) ③ which can lead to health problems",
+          vocab: "facilitate (용이하게 하다), offspring (새끼/자손), vulnerable to (취약한), vital organ (필수적인 기관), genetic disorders (유전 질환)"
+        },
+        sentences: [
+          {
+            en: "It facilitates the exchange of oxygen, nutrients, and waste products while [protecting] the fetus from the mother's immune system.",
+            ko: "그것은 산소, 영양분, 노폐물의 교환을 원활하게 하면서 모체의 면역 체계로부터 태아를 보호한다."
+          },
+          {
+            en: "In the early days of evolution, female animals had to leave their offspring in one location, like eggs in a nest, [making them vulnerable to] predators.",
+            ko: "진화 초기에 암컷 동물들은 둥지 안의 알처럼 새끼를 한 곳에 두고 떠나야 했고, 이는 새끼들을 포식자에게 취약하게 만들었다."
+          },
+          {
+            en: "After the emergence of the placenta, females were able [to carry] their young safely from one location to another, and viruses that infected remote ancestors have been reported [to have served] a key function in its development.",
+            ko: "태반이 출현한 이후 암컷들은 새끼를 한 장소에서 다른 장소로 안전하게 옮길 수 있게 되었고, 먼 조상들을 감염시켰던 바이러스들이 그 발달에 핵심적인 기능을 수행한 것으로 보고되었다."
+          },
+          {
+            en: "As scientific knowledge about viruses continues [to expand], new opportunities for [utilizing] them in the battle against diseases [are arising].",
+            ko: "바이러스에 관한 과학적 지식이 계속 확장됨에 따라, 질병과의 싸움에서 그것들을 활용하기 위한 새로운 기회들이 생겨나고 있다."
+          },
+          {
+            en: "[Of notable interest are the areas of gene therapy and cancer treatment], because people are sometimes born with genetic disorders [which can lead to] health problems.",
+            ko: "특히 주목할 만한 것은 유전자 치료와 암 치료 분야인데, 사람들은 때때로 건강 문제로 이어질 수 있는 유전 질환을 가지고 태어나기 때문이다."
+          }
+        ]
+      },
+      {
+        id: "img_0415",
+        code: "IMG_0415",
+        group: "Lesson 3",
+        pillLabel: "0415 · 유전자 치료와 항암 바이러스",
+        title: "IMG_0415 · The Varied World of Viruses (p.73-79) [6] — Gene Therapy & Cancer",
+        subtitle: "바이러스를 활용한 유전자 치료와 암세포 표적 파괴 · lie/lay/laid · enable A to B · leave A B",
+        summary: {
+          gist: "유전자 치료에서 특수 변형된 바이러스는 교정된 유전 정보를 세포에 전달해 정상 작동을 돕고, 항암 치료에서는 암세포만 표적으로 삼아 파괴하되 건강한 세포는 손상되지 않게 조작될 수 있어 난치병 치료의 희망이 되고 있다.",
+          grammar: "① lies [in delivering] corrected genetic instructions (lie-lay-lain 자동사 '놓여 있다/존재하다') ② enabling them [to function] properly ③ [while leaving healthy cells unharmed] (while + 분사구문, leave A B: A를 B한 상태로 두다)",
+          vocab: "carriers (운반체), specifically (특정하게/구체적으로), target (표적으로 삼다), manipulated (조작된), incurable (불치의/치료 불가능한)"
+        },
+        sentences: [
+          {
+            en: "Gene therapy steps in [to fix] these issues, and the essence of gene therapy lies [in delivering] corrected genetic instructions to a patient's cells, [enabling them to function] properly.",
+            ko: "유전자 치료가 이러한 문제를 해결하기 위해 나서며, 유전자 치료의 본질은 교정된 유전 정보를 환자의 세포에 전달하여 그것들이 제대로 기능하게 하는 데 있다."
+          },
+          {
+            en: "In this process, specially modified viruses are used as one of the carriers of the genetic instructions.",
+            ko: "이 과정에서 특수하게 변형된 바이러스가 유전 정보 운반체 중 하나로 사용된다."
+          },
+          {
+            en: "If the patient's cells function properly, it can potentially help the body [fight off] certain diseases.",
+            ko: "환자의 세포가 제대로 기능한다면, 그것은 잠재적으로 신체가 특정 질병을 물리치도록 도울 수 있다."
+          },
+          {
+            en: "Using viruses [to treat] cancer, another use of viruses, is based on the notion of [utilizing] their natural ability [to infect and kill] cells.",
+            ko: "바이러스의 또 다른 활용법인 암 치료를 위해 바이러스를 사용하는 것은 세포를 감염시키고 죽이는 그들의 자연스러운 능력을 활용한다는 개념에 기반을 둔다."
+          },
+          {
+            en: "If successful, viruses can be manipulated [to specifically target and destroy] cancer cells [while leaving healthy cells unharmed], and many researchers are involved in projects to discover cures for diseases once thought to be incurable.",
+            ko: "성공적이라면 바이러스는 건강한 세포는 손상되지 않은 채로 두면서 암세포를 구체적으로 표적으로 삼아 파괴하도록 조작될 수 있으며, 많은 연구자들이 한때 치료 불가능하다고 여겨졌던 질병의 치료법을 발견하는 프로젝트에 참여하고 있다."
+          }
+        ]
+      },
+      {
+        id: "img_0416",
+        code: "IMG_0416",
+        group: "Lesson 3",
+        pillLabel: "0416 · 더비교급 & 단원 정리(p.79)",
+        title: "IMG_0416 · The Varied World of Viruses (p.79) — Conclusion & Review (A, B)",
+        subtitle: "바이러스 다양성 이해와 방어력 향상 · The more ~, the better ~ · 단원 요약 표 & T/F 문제",
+        summary: {
+          gist: "우리는 아직 수많은 바이러스 종과 특징을 밝혀내는 중이며, 바이러스에 대해 더 많이 알수록 방어력을 더 잘 갖추게 되고 지구·생태계·우리 몸의 작동 원리를 더 깊이 이해하게 된다.",
+          grammar: "① [The more we learn about viruses], [the better equipped we will be] (The + 비교급 ~, the + 비교급 ...) ② let alone ~ (~은 말할 것도 없이) ③ [learning more about viral diversity will help us reach a deeper understanding]",
+          vocab: "let alone (~은 말할 것도 없이), beneficial purposes (유익한 목적), viral diversity (바이러스 다양성), plankton (플랑크톤), gene therapy (유전자 치료)"
+        },
+        sentences: [
+          {
+            en: "We have yet to find out how many virus types even exist, [let alone] the characteristics of each of them.",
+            ko: "우리는 아직 얼마나 많은 바이러스 종류가 존재하는지조차 밝혀내지 못했으며, 각각의 특징들은 말할 것도 없다."
+          },
+          {
+            en: "[The more we learn about viruses], [the better equipped we will be] to use certain viruses for beneficial purposes and to develop defenses against viruses that could lead to the next pandemic.",
+            ko: "우리가 바이러스에 대해 더 많이 알수록, 유익한 목적을 위해 특정 바이러스를 사용하고 다음 대유행으로 이어질 수 있는 바이러스에 대한 방어 체계를 개발할 준비를 더 잘 갖추게 될 것이다."
+          },
+          {
+            en: "More than that, [learning more about viral diversity] will help us reach a deeper understanding of the working of our planet, ecosystems, and our own bodies.",
+            ko: "그뿐만 아니라, 바이러스 다양성에 대해 더 많이 배우는 것은 우리가 지구, 생태계, 그리고 우리 자신의 몸이 작동하는 방식에 대해 더 깊이 이해하도록 도울 것이다."
+          },
+          {
+            en: "[Review A - 핵심 요약] Viruses supply oxygen via plankton, regulate insect populations, contribute to evolution via DNA and placenta, and offer potential in gene therapy and cancer treatment.",
+            ko: "[복습 A - 요약] 바이러스는 플랑크톤을 통해 산소를 공급하고, 곤충 개체수를 조절하며, DNA와 태반을 통해 진화에 기여하고, 유전자 치료와 암 치료의 가능성을 제공한다."
+          },
+          {
+            en: "[Review B - T/F 확인] 20세기 바이러스 질병은 큰 영향을 주었고(T), 태반은 태아 발달을 돕는다(T). 반면 산소 생산은 죽은 세균에서 나온 영양분을 먹는 플랑크톤 때문이지 바이러스를 먹는 것이 아니다(F).",
+            ko: "[복습 B - T/F 확인] 20세기 바이러스 질병은 큰 영향을 주었고(T), 태반은 태아 발달을 돕는다(T). 반면 산소 생산은 죽은 세균의 영양분을 먹는 플랑크톤 덕분이며(F), 바이러스 다양성 이해는 아직 진행 중이다(F)."
+          }
+        ]
+      },
+      {
+        id: "img_0417",
+        code: "IMG_0417",
+        group: "Lesson 3",
+        pillLabel: "0417 · 스페인 독감의 진실 (p.81)",
+        title: "IMG_0417 · The Spanish Flu Didn't Start in Spain (p.81)",
+        subtitle: "스페인 독감의 명칭 유래와 실제 발원지 미확인 · the number of vs. a number of · might vs. might have p.p.",
+        summary: {
+          gist: "1918년 제1차 세계대전 말기에 발생한 치명적 독감은 2천만~5천만 명의 목숨을 앗아갔고 외딴 지역까지 퍼졌다. 참전국들이 전시 검열로 보도를 통제할 때 중립국 스페인이 보도하면서 '스페인 독감'이라 불렸지만, 실제 발원지는 아직 확실하지 않다.",
+          grammar: "① [the number of people who died in the war] (the number of + 복수명사 = ~의 수 vs. a number of = 많은) ② might + 동사원형 (현재/미래 추측) vs. [might have p.p.] (과거 추측: ~이었을지도 모른다) ③ [the mistaken belief that ~] (동격의 that)",
+          vocab: "deadly (치명적인), remote areas (외딴 지역), true extent (실제 규모/정도), mistaken belief (잘못된 믿음), emerge (나타나다/발생하다)"
+        },
+        sentences: [
+          {
+            en: "In 1918, as World War I was ending, a very deadly flu called the \"Spanish Flu\" spread around the world, [infecting many people] and causing the deaths of around 20 to 50 million, even more than [the number of people who died in the war].",
+            ko: "1918년 제1차 세계대전이 끝나갈 무렵, '스페인 독감'이라 불리는 매우 치명적인 독감이 전 세계로 퍼져 많은 사람을 감염시켰고, 전쟁에서 사망한 사람들의 수보다도 더 많은 약 2천만에서 5천만 명의 사망자를 냈다."
+          },
+          {
+            en: "The flu reached places like the United States, Europe, and even remote areas like Greenland and the Pacific islands.",
+            ko: "그 독감은 미국, 유럽, 심지어 그린란드와 태평양 섬들 같은 외딴 지역에까지 도달했다."
+          },
+          {
+            en: "Some people thought it was called the Spanish Flu because it started in Spain, but that's not true.",
+            ko: "어떤 사람들은 그것이 스페인에서 시작되었기 때문에 스페인 독감이라고 불린다고 생각했지만, 그것은 사실이 아니다."
+          },
+          {
+            en: "Spain was the only country hit by the virus that was not involved in World War I, and therefore it was the only country [to report] the true extent of the pandemic, [which resulted in] the mistaken belief that the 1918 flu emerged in Spain.",
+            ko: "스페인은 제1차 세계대전에 개입하지 않은 채 그 바이러스에 타격을 입은 유일한 나라였기 때문에 대유행의 실제 규모를 보도한 유일한 나라였고, 이로 인해 1918년 독감이 스페인에서 발생했다는 잘못된 믿음이 생겨났다."
+          },
+          {
+            en: "In reality, scientists still don't know where it came from, but some think [it might have begun] in France, China, Britain, or even the United States.",
+            ko: "실제로 과학자들은 그것이 어디에서 왔는지 여전히 알지 못하지만, 일부는 그것이 프랑스, 중국, 영국, 심지어 미국에서 시작되었을지도 모른다고 생각한다."
+          }
+        ]
+      },
+      {
+        id: "img_0418",
+        code: "IMG_0418",
+        group: "Lesson 3",
+        pillLabel: "0418 · 페스트 의사의 마스크 (1)",
+        title: "IMG_0418 · The Strange Mask of the Plague Doctor (p.82-83) [1]",
+        subtitle: "1600년대 흑사병 의사 복장과 새 부리 모양 마스크의 유래 · a stick that they used to ~",
+        summary: {
+          gist: "1600년대 유럽에서 흑사병 환자를 치료하던 의사들은 긴 코트, 바지, 부츠, 장갑과 환자를 밀어내기 위한 막대기를 착용했고, 나쁜 공기가 체내 균형을 해친다고 믿어 약초를 채운 새 부리 모양 마스크를 썼다.",
+          grammar: "① a strange costume [to treat the sick] (the + 형용사 = ~한 사람들) ② a stick [that they used to touch or push away the sick people] ③ a long nose like a bird's beak, [which was filled with herbs] (계속적 용법 which)",
+          vocab: "deadly disease (치명적인 질병), plague (흑사병/전염병), costume (복장), disrupt (방해하다/해치다), internal balance (체내 균형)"
+        },
+        sentences: [
+          {
+            en: "When a deadly disease called the plague killed many people in Europe in the 1600s, some doctors wore a strange costume [to treat the sick].",
+            ko: "1600년대 유럽에서 흑사병이라 불리는 치명적인 질병이 많은 사람을 죽였을 때, 일부 의사들은 병자들을 치료하기 위해 이상한 복장을 입었다."
+          },
+          {
+            en: "The costume had a long coat with polish on it and pants and boots [that were attached].",
+            ko: "그 복장에는 광택제가 발린 긴 코트와 연결된 바지 및 부츠가 있었다."
+          },
+          {
+            en: "Their shirts were fastened, and they wore hats and gloves made of goat skin.",
+            ko: "그들의 셔츠는 단추나 지퍼로 채워졌고, 그들은 염소 가죽으로 만든 모자와 장갑을 착용했다."
+          },
+          {
+            en: "The doctors also had a stick [that they used to touch or push away] the sick people.",
+            ko: "의사들은 또한 병자들을 건드리거나 밀어내는 데 사용하는 막대기를 가지고 있었다."
+          },
+          {
+            en: "The most unusual part of the costume was the mask: it had glasses and a long nose like a bird's beak, [which was filled with] herbs and other things that smelled good.",
+            ko: "그 복장에서 가장 특이한 부분은 마스크였다: 그것은 안경과 새 부리처럼 생긴 긴 코를 가지고 있었는데, 그 안에는 약초와 좋은 냄새가 나는 다른 것들이 가득 차 있었다."
+          },
+          {
+            en: "The doctors thought that the plague was caused by bad air [that could disrupt] the body's internal balance, so they hoped [that the herbs in the mask would filter the air and protect them from getting sick].",
+            ko: "의사들은 흑사병이 신체의 내부 균형을 무너뜨릴 수 있는 나쁜 공기에 의해 유발된다고 생각했기 때문에, 마스크 속 약초가 공기를 걸러 내고 그들이 병에 걸리지 않도록 보호해 주기를 바랐다."
+          }
+        ]
+      },
+      {
+        id: "img_0419",
+        code: "IMG_0419",
+        group: "Lesson 3",
+        pillLabel: "0419 · 페스트 의사의 마스크 (2)",
+        title: "IMG_0419 · The Strange Mask of the Plague Doctor (p.82-83) [2]",
+        subtitle: "흑사병의 실제 원인과 현대 의학·보호 장비의 변화 · remains unchanged · combat",
+        summary: {
+          gist: "당시 의사들의 생각과 달리 흑사병은 세균에 의해 발생해 동물에서 사람으로, 혹은 접촉과 벼룩 물림으로 전염되었으므로 그 복장은 흑사병을 막지 못했다. 현대 의학은 크게 발전했지만, 보이지 않는 적과 싸우며 인류를 지키려는 의사와 과학자의 사명은 변함없다.",
+          grammar: "① The plague [was caused by bacteria] that could spread from animals to people (수동태) ② [remains unchanged] (상태유지동사 remain + 형용사/과거분사) ③ [to protect humanity] (목적의 부사적 용법)",
+          vocab: "flea bites (벼룩 물림), protective gear (보호 장비), swiftly (신속하게), reliance on (~에 대한 의존), combat (맞서 싸우다)"
+        },
+        sentences: [
+          {
+            en: "But they were wrong.",
+            ko: "하지만 그들은 틀렸다."
+          },
+          {
+            en: "The plague [was caused by bacteria] [that could spread] from animals to people, and the bacteria could also spread through flea bites or contact with sick people.",
+            ko: "흑사병은 동물에서 사람으로 퍼질 수 있는 세균에 의해 유발되었으며, 그 세균은 벼룩 물림이나 아픈 사람과의 접촉을 통해서도 퍼질 수 있었다."
+          },
+          {
+            en: "The doctors' costume and methods did not really protect them from the plague.",
+            ko: "의사들의 복장과 방법은 흑사병으로부터 그들을 실제로 보호하지 못했다."
+          },
+          {
+            en: "Things have greatly changed since then: with modern medicine, we detect and counter bacteria and viruses swiftly, and protective gear protects us during virus research and patient treatment.",
+            ko: "그 이후로 상황은 크게 변했다: 현대 의학 덕분에 우리는 세균과 바이러스를 신속하게 탐지하고 대응하며, 보호 장비는 바이러스 연구와 환자 치료 중에 우리를 보호한다."
+          },
+          {
+            en: "Yet our reliance on brave doctors and scientists [remains unchanged], as they combat unseen enemies [to protect humanity].",
+            ko: "그럼에도 불구하고, 그들이 인류를 보호하기 위해 보이지 않는 적과 싸울 때 용감한 의사와 과학자들에 대한 우리의 의존은 변함없이 남아 있다."
+          }
+        ]
+      },
+      {
+        id: "img_0420",
+        code: "IMG_0420",
+        group: "Lesson 3",
+        pillLabel: "0420 · 청소년과 에너지 음료 (p.87)",
+        title: "IMG_0420 · For Teens, Energy Drinks May Have Harmful Side Effects (p.87)",
+        subtitle: "청소년 에너지 음료 섭취 실태와 부작용 · 권장 섭취량과 건강한 대안 · recommend that + S + (should) + V",
+        summary: {
+          gist: "각성 효과를 위해 에너지 음료를 찾는 청소년이 많지만, 고카페인과 첨가당은 심박수·혈압 상승과 의존성을 유발할 수 있다. 12~18세 청소년은 하루 100mg 미만 섭취가 권장되며, 첨가당이 없는 일반 차 같은 대안이 더 좋다.",
+          grammar: "① [as many as 70% of European adolescents] (as many as + 가산수량 = ~만큼이나 많은) ② high levels of caffeine and added sugars, [which can lead to side effects] ③ Experts recommend [that adolescents consume less than 100mg of caffeine per day] ④ [when purchasing drinks] (접속사+분사구문)",
+          vocab: "side effects (부작용), stay awake and alert (깨어 있고 기민한 상태를 유지하다), dependent on (~에 의존하는), per serving (1회 제공량당), natural sources (천연 공급원)"
+        },
+        sentences: [
+          {
+            en: "As the new school year begins, many students are turning to energy drinks [to stay awake and alert], and studies show that [as many as 70% of European adolescents] and 30% of U.S. adolescents regularly consume these drinks.",
+            ko: "새 학년이 시작되면서 많은 학생들이 깨어 있고 기민한 상태를 유지하기 위해 에너지 음료로 눈을 돌리고 있으며, 연구에 따르면 유럽 청소년의 무려 70%와 미국 청소년의 30%가 이러한 음료를 정기적으로 섭취한다."
+          },
+          {
+            en: "Colorful packaging, sweet flavors, and marketing, often tied to popular figures like SNS influencers, contribute to this trend.",
+            ko: "화려한 포장, 단맛, 그리고 흔히 SNS 인플루언서 같은 인기 인물과 연결된 마케팅이 이러한 추세에 기여한다."
+          },
+          {
+            en: "However, these energy drinks can be harmful to adolescents' health, as they contain high levels of caffeine and added sugars, [which can lead to side effects] like increases in heart rate and blood pressure.",
+            ko: "그러나 이러한 에너지 음료는 청소년의 건강에 해로울 수 있는데, 심박수와 혈압 상승 같은 부작용으로 이어질 수 있는 다량의 카페인과 첨가당을 함유하고 있기 때문이다."
+          },
+          {
+            en: "Adolescents can even become dependent on these drinks, and experts recommend that adolescents consume less than 100mg of caffeine per day, while energy drinks can have 100–200mg per serving.",
+            ko: "청소년들은 심지어 이러한 음료에 의존하게 될 수도 있으며, 전문가들은 청소년이 하루 100mg 미만의 카페인을 섭취할 것을 권장하지만 에너지 음료는 1회 제공량당 100~200mg을 가질 수 있다."
+          },
+          {
+            en: "To ensure a healthier choice, teens should check caffeine levels and avoid added sugars [when purchasing drinks], as natural sources of caffeine like plain tea without added sugars are better options.",
+            ko: "더 건강한 선택을 보장하기 위해 십 대들은 음료를 구매할 때 카페인 함량을 확인하고 첨가당을 피해야 하며, 첨가당이 없는 일반 차 같은 천연 카페인 공급원이 더 나은 선택지이다."
+          }
+        ]
+      },
+      {
+        id: "img_0421",
+        code: "IMG_0421",
+        group: "Lesson 3",
+        pillLabel: "0421 · 휴대전화와 세균 (p.88)",
+        title: "IMG_0421 · Your Cell Phone Is 10 Times Dirtier Than a Toilet Seat (p.88)",
+        subtitle: "휴대전화의 세균 오염과 손 씻기의 중요성 · 비교급 강조 · The more ~, the more ~ · be to blame",
+        summary: {
+          gist: "대부분의 사람들은 휴대전화가 변기 시트보다 훨씬 더럽다는 사실을 간과하며, 손을 통해 휴대전화에 세균이 옮겨진다. 휴대전화를 닦는 것도 도움이 되지만, 무엇보다 하루에 여러 번 손을 씻는 것이 가장 좋은 조언이다.",
+          grammar: "① cell phones are [far dirtier than] most people think (비교급 강조 far) ② [the more germs you collect, the more germs you touch] (The + 비교급 ~, the + 비교급 ...) ③ [our hands are to blame] (be to blame: ~에 책임/원인이 있다) ④ One of the worst places [to use your phone] is in the bathroom",
+          vocab: "bacterial gene copies (박테리아 유전자 사본), flush (물을 내리다), wipe (닦다), a mix of (혼합물), several times a day (하루에 여러 번)"
+        },
+        sentences: [
+          {
+            en: "Most people use their cell phone everywhere, but research shows that cell phones are [far dirtier than] most people think, and [the more germs you collect, the more germs you touch].",
+            ko: "대부분의 사람들은 어디서나 휴대전화를 사용하지만, 연구에 따르면 휴대전화는 대부분의 사람들이 생각하는 것보다 훨씬 더 더러우며, 더 많은 세균을 모을수록 더 많은 세균을 만지게 된다."
+          },
+          {
+            en: "In fact, [our hands are to blame], as Americans check their phones about 47 times a day and this spreads germs from hands to the phone.",
+            ko: "사실 우리의 손에 책임이 있는데, 미국인들은 하루에 약 47번 휴대전화를 확인하고 이것이 손에서 휴대전화로 세균을 퍼뜨리기 때문이다."
+          },
+          {
+            en: "A recent study found more than 17,000 bacterial gene copies on the phones of high school students, and scientists at the University of Arizona have found that cell phones carry 10 times more bacteria than most toilet seats.",
+            ko: "최근 한 연구는 고등학생들의 휴대전화에서 17,000개 이상의 박테리아 유전자 사본을 발견했고, 애리조나 대학교 과학자들은 휴대전화가 대부분의 변기 시트보다 10배 더 많은 박테리아를 지니고 있다는 것을 밝혀냈다."
+          },
+          {
+            en: "While most germs on phones aren't harmful, some can be, and one of the worst places [to use your phone] is in the bathroom, where flushing spreads bad germs.",
+            ko: "휴대전화 속 대부분의 세균은 해롭지 않지만 일부는 해로울 수 있으며, 휴대전화를 사용하기에 가장 나쁜 장소 중 하나는 변기 물을 내릴 때 나쁜 세균이 퍼지는 화장실이다."
+          },
+          {
+            en: "[Keeping your phone out of the bathroom will help]; you can wipe it with a soft towel or a mix of 60% water and 40% alcohol, yet the best advice is to [wash your hands several times a day].",
+            ko: "휴대전화를 화장실 밖에 두는 것이 도움이 될 것이며, 부드러운 수건이나 물 60%와 알코올 40% 혼합물로 닦을 수 있지만, 가장 좋은 조언은 하루에 여러 번 손을 씻는 것이다."
+          }
+        ]
+      },
+      {
+        id: "img_0422",
+        code: "IMG_0422",
+        group: "Lesson 4",
+        pillLabel: "0422 · 실비아 얼과 바다 (1)",
+        title: "IMG_0422 · The Guardian of the Blue Heart of the Planet (p.101-107) [1]",
+        subtitle: "심해 탐험의 가치와 해양생물학자 실비아 얼의 어린 시절 · not only ~ but also · encourage A to B",
+        summary: {
+          gist: "우주 탐사의 신비에 매료되는 사람이 많지만, 심해의 매력과 해양 생태계 보호의 필요성을 깨달은 인물 중 한 명이 전설적인 해양생물학자 실비아 얼이다. 어릴 때부터 바다와 생물에 호기심을 품고 부모와 아버지의 격려 속에 탐험의 길을 걸었다.",
+          grammar: "① recognized [that not only is the ocean full of life, but that it also needs to be protected] (not only 뒤 도치 is the ocean) ② [Having moved to Florida at the age of twelve] (완료분사구문) ③ [began exploring the beaches and observing ~] (begin + V-ing 병렬) ④ encouraged her, [saying ~]",
+          vocab: "fascinated by (~에 매료된), appeal (매력), legendary (전설적인), underwater explorations (수중 탐험)"
+        },
+        sentences: [
+          {
+            en: "When most people were fascinated by the mysteries of exploring space, one remarkable individual appreciated the appeal of the ocean, and many others eagerly explored the deep ocean.",
+            ko: "대부분의 사람들이 우주 탐사의 신비에 매료되었을 때, 한 비범한 인물이 바다의 매력을 높이 평가했고, 다른 많은 이들도 심해를 열렬히 탐험했다."
+          },
+          {
+            en: "When people asked her, \"Isn't it scary down there?\" she would reply, \"What's there to be afraid of? When I go down there, I delight in the life that I see.\"",
+            ko: "사람들이 그녀에게 \"거기 아래는 무섭지 않나요?\"라고 물으면, 그녀는 \"무엇이 두려울 게 있나요? 내가 그 아래로 내려갈 때, 나는 내가 보는 생명에서 큰 기쁨을 느낍니다.\"라고 대답하곤 했다."
+          },
+          {
+            en: "Long before others, this person recognized [that not only is the ocean full of life, but that it also needs to be protected]—she is the legendary marine biologist named Sylvia Earle.",
+            ko: "다른 사람들보다 훨씬 앞서 이 인물은 바다가 생명으로 가득 차 있을 뿐만 아니라 보호받아야 할 필요도 있다는 것을 인식했는데, 그녀가 바로 실비아 얼이라는 이름의 전설적인 해양생물학자이다."
+          },
+          {
+            en: "Sylvia Earle was born in 1935 in New Jersey, and [having moved to Florida at the age of twelve], she began exploring the beaches and observing the diverse marine life of the Gulf of Mexico.",
+            ko: "실비아 얼은 1935년 뉴저지에서 태어났으며, 열두 살 때 플로리다로 이주한 후 해변을 탐험하고 멕시코만의 다양한 해양 생물을 관찰하기 시작했다."
+          },
+          {
+            en: "On her first birthday in Florida, her parents gifted her a pair of swimming goggles, and her father encouraged her, saying, \"These will help you with your underwater explorations.\"",
+            ko: "플로리다에서의 첫 생일에 부모님은 그녀에게 물안경 한 쌍을 선물했고, 아버지는 \"이것들이 너의 수중 탐험에 도움이 될 거야.\"라고 말하며 그녀를 격려했다."
+          }
+        ]
+      },
+      {
+        id: "img_0423",
+        code: "IMG_0423",
+        group: "Lesson 4",
+        pillLabel: "0423 · 실비아 얼과 바다 (2)",
+        title: "IMG_0423 · The Guardian of the Blue Heart of the Planet (p.101-107) [2]",
+        subtitle: "첫 심해 다이빙과 해양 과학 선구자 · 텍타이트(Tektite) 프로젝트와 성별 고정관념 극복",
+        summary: {
+          gist: "얼은 다이빙과 수중 관찰의 즐거움을 통해 최초의 여성 해양 과학자 중 한 명이 되었고, 타고난 모험심과 호기심으로 탐험과 보존의 길을 걸었다. 1969년 수중 서식지 프로젝트에서는 남성과 여성이 함께 생활할 수 없다는 고정관념에 부딪히기도 했다.",
+          grammar: "① [all (you have to do) is (to) dive in] (주어에 do가 포함될 때 보어 to 생략 가능) ② [descending 10 meters in a lake] (분사구문) ③ [leading her to become a pioneer] (lead A to B) ④ underwater habitats [situated in the Virgin Islands] (과거분사 수식) ⑤ farther(거리) vs. further(정도/추가)",
+          vocab: "thrilled (짜릿한/기쁜), innate (타고난), sense of adventure and curiosity (모험심과 호기심), pioneer (선구자), cope with (~에 대처하다)"
+        },
+        sentences: [
+          {
+            en: "All you have to do is dive in: with her goggles, Earle gained a clearer view of the ocean's wonders.",
+            ko: "당신이 해야 할 일은 그저 뛰어들기만 하는 것이다: 물안경을 쓰고 얼은 바다의 경이로움을 더 명확하게 보게 되었다."
+          },
+          {
+            en: "At 17, she took her first deep dive, descending 10 meters in a lake, and wearing the diving suit that belonged to her friend's father, Earle was thrilled to observe fish while breathing naturally underwater.",
+            ko: "17세에 그녀는 호수에서 10미터를 하강하며 첫 심해 다이빙을 했고, 친구 아버지의 것이었던 잠수복을 입고 물속에서 자연스럽게 숨을 쉬며 물고기를 관찰하는 것에 짜릿함을 느꼈다."
+          },
+          {
+            en: "As Earle experienced the excitement of diving, her desire to explore grew, and she eventually became one of the first marine scientists to use scuba equipment.",
+            ko: "얼이 다이빙의 흥분을 경험하면서 탐험하고자 하는 그녀의 욕망이 커졌고, 그녀는 결국 스쿠버 장비를 사용한 최초의 해양 과학자 중 한 명이 되었다."
+          },
+          {
+            en: "Her innate sense of adventure and curiosity guided her academic journey, ultimately leading her to become a pioneer in ocean exploration and conservation, fueling her desire to explore further.",
+            ko: "그녀의 타고난 모험심과 호기심은 그녀의 학문적 여정을 이끌었고, 궁극적으로 그녀가 해양 탐험과 보존의 선구자가 되도록 이끌며 더 깊이 탐험하려는 열망에 불을 지폈다."
+          },
+          {
+            en: "In 1969, the same year astronauts first stepped on the moon, the Tektite Project allowed scientists to live in underwater habitats situated in the Virgin Islands, but Earle could not participate because those in charge couldn't cope with the idea of men and women living together underwater.",
+            ko: "우주비행사들이 처음으로 달에 발을 디뎠던 1969년 같은 해에 텍타이트 프로젝트는 과학자들이 버진아일랜드에 위치한 수중 서식지에서 생활할 수 있게 했지만, 책임자들이 남성과 여성이 물속에서 함께 사는 생각을 감당할 수 없었기 때문에 얼은 참여하지 못했다."
+          }
+        ]
+      },
+      {
+        id: "img_0424",
+        code: "IMG_0424",
+        group: "Lesson 4",
+        pillLabel: "0424 · 텍타이트 II & 심해 잠수",
+        title: "IMG_0424 · The Guardian of the Blue Heart of the Planet (p.101-107) [3]",
+        subtitle: "여성 주도 텍타이트 II 프로젝트와 381m 단독 심해 잠수 · spend + 시간 + V-ing · earn A B",
+        summary: {
+          gist: "다음 해 여성들이 주도한 텍타이트 II 프로젝트에서 얼은 수중 15m에 머물며 산호초 어류 생태를 연구해 수중 탐사의 한계와 성별 고정관념을 깼다. 1979년에는 381m 심해 잠수에 성공해 '심해의 여왕(Her Deepness)'이라는 별명을 얻었다.",
+          grammar: "① [Having been chosen to lead ~] (완료수동 분사구문) ② spent two weeks [living 15 meters beneath the ocean's surface] (spend + 시간 + V-ing) ③ allowed her [to observe and understand ~] (allow A to B) ④ earned her [the title \"Her Deepness\"] (earn A B: A에게 B를 안겨주다)",
+          vocab: "gender stereotypes (성별 고정관념), scientific findings (과학적 연구 결과), historic achievement (역사적 업적), unattached (연결되지 않은/독립된), descend (하강하다)"
+        },
+        sentences: [
+          {
+            en: "The following year, [having been chosen to lead] the all-female Tektite II Project, she spent two weeks [living] 15 meters beneath the ocean's surface along with four other oceanographers.",
+            ko: "그다음 해, 전원 여성으로 구성된 텍타이트 II 프로젝트를 이끌도록 선정된 그녀는 다른 네 명의 해양학자와 함께 해수면 아래 15미터에서 생활하며 2주를 보냈다."
+          },
+          {
+            en: "She pushed the boundaries of underwater exploration and challenged gender stereotypes, and Earle's residence on the reef allowed her [to observe and understand] the complexities of the ecosystem.",
+            ko: "그녀는 수중 탐사의 한계를 넓히고 성별 고정관념에 도전했으며, 산호초에서의 얼의 체류는 그녀가 생태계의 복잡성을 관찰하고 이해할 수 있게 해 주었다."
+          },
+          {
+            en: "Her scientific findings were published, including the biology of coral reef fishes, and the all-female Tektite II crew became heroes upon their return to Earth's surface, receiving attention similar to that of the astronauts.",
+            ko: "산호초 어류의 생물학을 포함한 그녀의 과학적 연구 결과들이 출판되었고, 전원 여성 텍타이트 II 대원들은 지상으로 돌아온 뒤 우주비행사들의 그것과 비슷한 관심을 받으며 영웅이 되었다."
+          },
+          {
+            en: "In 1979, Sylvia Earle accomplished a historic achievement off the coast of Oahu, Hawaii: using the JIM suit, she dove 381 meters deep and walked on the ocean floor, unattached for two hours.",
+            ko: "1979년 실비아 얼은 하와이 오아후 해안에서 역사적인 업적을 달성했다: JIM 슈트를 입고 그녀는 381미터 깊이로 잠수해 연결선 없이 두 시간 동안 해저를 걸었다."
+          },
+          {
+            en: "It was marked as the world's deepest solo dive at that time, [earning her the title \"Her Deepness\"], and as she descended, Earle was charmed by the glowing creatures that flashed like stars against the darkness.",
+            ko: "그것은 당시 세계 최심부 단독 잠수로 기록되며 그녀에게 '심해의 여왕'이라는 칭호를 안겨 주었고, 하강하면서 얼은 어둠을 배경으로 별처럼 반짝이는 빛나는 생물들에 매료되었다."
+          }
+        ]
+      },
+      {
+        id: "img_0425",
+        code: "IMG_0425",
+        group: "Lesson 4",
+        pillLabel: "0425 · 심해 탐사의 의미 & NOAA",
+        title: "IMG_0425 · The Guardian of the Blue Heart of the Planet (p.101-107) [4]",
+        subtitle: "해양 탐사의 가치와 NOAA 수석 과학자 활동 · 장소 부사구 도치 · associate A with B · from A to B",
+        summary: {
+          gist: "얼은 심해 탐사의 중요성을 우주 탐사와 나란히 평가하며 인류가 수중 세계를 알고 존중하게 될 날을 향한 한 걸음이라 보았다. 1990년 NOAA 최초 여성 수석 과학자가 되어 해양 자원 착취에서 연구와 보전으로 초점을 전환하려 애썼다.",
+          grammar: "① [Among them were some species she had studied but never seen before] (부사구 도치: 동사 were + 주어 some species) ② [associate the moment with Neil Armstrong's first steps on the moon] ③ shift NOAA's focus [from exploiting] ~ [to prioritizing] ~ (전치사 to 뒤 동명사 병렬)",
+          vocab: "significance (중요성), accomplishments (업적), frontier (미개척 분야), appoint (임명하다), exploit (착취하다/개발하다), conservation (보전)"
+        },
+        sentences: [
+          {
+            en: "[Among them were some species] she had studied but never seen before, such as the deep sea squid that emits a glowing liquid [to defend] itself.",
+            ko: "그중에는 그녀가 연구했지만 전에 본 적이 없었던 일부 종들도 있었는데, 스스로를 방어하기 위해 빛나는 액체를 내뿜는 심해 오징어 같은 것들이었다."
+          },
+          {
+            en: "During the dive, Earle planted a flag on the seafloor [to symbolize] the significance of ocean exploration in comparison to space exploration.",
+            ko: "잠수 동안 얼은 우주 탐사와 비교한 해양 탐사의 중요성을 상징하기 위해 해저에 깃발을 꽂았다."
+          },
+          {
+            en: "She [associated the moment with] Neil Armstrong's first steps on the moon and noted that these accomplishments had a few parallels, as the modern world had two final frontiers yet to explore: deep space and the deep ocean.",
+            ko: "그녀는 그 순간을 닐 암스트롱의 달 첫걸음과 연관 지으며 이러한 업적들이 몇 가지 유사점을 가지고 있다고 언급했는데, 현대 세계에는 아직 탐험하지 못한 두 개의 최종 개척지인 심우주와 심해가 있었기 때문이다."
+          },
+          {
+            en: "Her achievement in Hawaii was one small step towards the day when human beings would come to know and respect the vast world of life underwater.",
+            ko: "하와이에서의 그녀의 업적은 인류가 수중 생명의 광대한 세계를 알게 되고 존중하게 될 날을 향한 작은 한 걸음이었다."
+          },
+          {
+            en: "Earle [was appointed] the first female chief scientist at NOAA in 1990, and she aimed to shift NOAA's focus [from exploiting] the ocean's resources [to prioritizing] ocean research and conservation.",
+            ko: "얼은 1990년 NOAA 최초의 여성 수석 과학자로 임명되었으며, 해양 자원 착취에서 해양 연구와 보전을 우선시하는 쪽으로 NOAA의 초점을 전환하고자 했다."
+          }
+        ]
+      },
+      {
+        id: "img_0426",
+        code: "IMG_0426",
+        group: "Lesson 4",
+        pillLabel: "0426 · 환경운동과 미션 블루 준비",
+        title: "IMG_0426 · The Guardian of the Blue Heart of the Planet (p.101-107) [5]",
+        subtitle: "정부 제약 넘어 민간 활동과 해양 보전 캠페인 · Despite vs. Although · grant A B · 동명사 주어들",
+        summary: {
+          gist: "정부 고위직 시절 언론과 행동의 제약을 느낀 얼은 사임 후 민간 부문으로 돌아가 강연, 저술, 기고를 통해 해양 보전 캠페인을 펼쳤다. 2009년 TED Prize 수상과 디지털 플랫폼을 계기로 해양 생태계 보호 인식을 넓혔다.",
+          grammar: "① [Despite her efforts] (전치사 Despite + 명사구 vs. 접속사 Although + 절) ② [Returning to the private sector granted Earle the freedom to express herself] (동명사 주어 + grant A B) ③ [Through her work ~, public lectures, and writing books and articles ~] (동명사 병렬)",
+          vocab: "restrictions (제약), resign (사임하다), expertise (전문 지식), public awareness (대중의 인식), foster (조성하다/촉진하다)"
+        },
+        sentences: [
+          {
+            en: "[Despite her efforts], Earle, as a senior official of the government, faced restrictions on her freedom of speech and action, so she resigned two years later [to become] a more active environmental activist.",
+            ko: "그녀의 노력에도 불구하고, 정부 고위 관리로서 얼은 언론과 행동의 자유에 제약을 겪었기 때문에 더 활발한 환경운동가가 되기 위해 2년 뒤에 사임했다."
+          },
+          {
+            en: "[Returning to the private sector granted Earle the freedom to express herself].",
+            ko: "민간 부문으로 돌아가는 것은 얼에게 자신을 표현할 자유를 부여했다."
+          },
+          {
+            en: "Through her work in science and technology businesses, public lectures, and [writing] books and articles for the mass media, Earle has been able to use her expertise and experience [to campaign] for the ocean's conservation.",
+            ko: "과학·기술 기업에서의 활동, 대중 강연, 그리고 대중 매체를 위한 책과 기사 집필을 통해 얼은 해양 보전을 위한 캠페인을 벌이기 위해 자신의 전문 지식과 경험을 활용해 왔다."
+          },
+          {
+            en: "Earle has committed herself to a lifetime of [raising] public awareness about the importance of the ocean.",
+            ko: "얼은 바다의 중요성에 대한 대중의 인식을 높이는 데 평생을 바쳐 왔다."
+          },
+          {
+            en: "In 2009, her efforts gained prominence through three key events, including a global digital platform and the TED Prize, which grants winners a wish to change the world along with financial support.",
+            ko: "2009년 그녀의 노력은 재정 지원과 함께 세상을 바꿀 소원을 수상자에게 부여하는 TED Prize와 글로벌 디지털 플랫폼을 포함한 세 가지 주요 계기를 통해 주목을 받았다."
+          }
+        ]
+      },
+      {
+        id: "img_0427",
+        code: "IMG_0427",
+        group: "Lesson 4",
+        pillLabel: "0427 · 미션 블루(Hope Spots)와 위기",
+        title: "IMG_0427 · The Guardian of the Blue Heart of the Planet (p.101-107) [6]",
+        subtitle: "해양 보호 구역 '호프 스팟(Hope Spots)'과 미션 블루 설립 · lead A to B · not only A but also B",
+        summary: {
+          gist: "얼은 오염과 남획으로부터 보호받는 해양 보호 구역 네트워크인 '호프 스팟(Hope Spots)'을 만들고자 비영리 단체 미션 블루(Mission Blue)를 설립했으며, 2030년까지 해양의 30% 보호를 목표로 한다. 산호초와 상어가 크게 줄었지만 희망도 남아 있다.",
+          grammar: "① \"Hope Spots,\" [which serve as refuges from pollution, overfishing, and other threats] ② this wish [led her to establish] Mission Blue ③ [not only an organization, but also a movement, driven by ~] ④ [inspire individuals to acknowledge ~] (inspire A to B)",
+          vocab: "marine protected areas (해양 보호 구역), refuge (피난처/보호구역), overfishing (남획), in line with (~에 부합하여), coral reefs (산호초)"
+        },
+        sentences: [
+          {
+            en: "Earle's wish was [to create] a global network of marine protected areas, or \"Hope Spots,\" [which serve as refuges] from pollution, overfishing, and other threats.",
+            ko: "얼의 소원은 오염, 남획, 그리고 다른 위협으로부터의 피난처 역할을 하는 해양 보호 구역, 즉 '호프 스팟'의 전 세계적 네트워크를 만드는 것이었다."
+          },
+          {
+            en: "Finally, this wish [led her to establish] Mission Blue, a non-profit organization [that aims to inspire action to explore and protect] the ocean.",
+            ko: "마침내 이 소원은 그녀가 바다를 탐험하고 보호하기 위한 행동을 고취하는 것을 목표로 하는 비영리 단체 미션 블루를 설립하도록 이끌었다."
+          },
+          {
+            en: "Since its establishment, protected ocean areas have increased from less than 1% in 2009 to approximately 8% in 2023, and Mission Blue's goal is to protect 30% of the ocean by 2030 in line with recommended targets for maintaining ocean health.",
+            ko: "설립 이후 보호된 해양 구역은 2009년 1% 미만에서 2023년 약 8%로 증가했으며, 미션 블루의 목표는 해양 건강 유지를 위한 권장 목표에 맞춰 2030년까지 바다의 30%를 보호하는 것이다."
+          },
+          {
+            en: "For Earle, Mission Blue represents [not only an organization, but also a movement], [driven by] a shared passion for the ocean and dedication to its preservation, and she consistently [inspires individuals to acknowledge] the ocean's significance.",
+            ko: "얼에게 미션 블루는 바다에 대한 공유된 열정과 그 보전에 대한 헌신에 의해 추진되는 조직일 뿐만 아니라 운동을 나타내며, 그녀는 일관되게 개인들이 바다의 중요성을 인식하도록 영감을 준다."
+          },
+          {
+            en: "Earle said, \"Since the 1980s, about half of the world's coral reefs have disappeared, and ten percent of the sharks remain.\"",
+            ko: "얼은 \"1980년대 이후 전 세계 산호초의 약 절반이 사라졌고, 상어의 10퍼센트가 남아 있습니다.\"라고 말했다."
+          }
+        ]
+      },
+      {
+        id: "img_0428",
+        code: "IMG_0428",
+        group: "Lesson 4",
+        pillLabel: "0428 · 바다의 생존과 미래 세대 영감",
+        title: "IMG_0428 · The Guardian of the Blue Heart of the Planet (p.101-107) [7] — Conclusion",
+        subtitle: "부분부정(not all gone) · 바다 보호의 희망과 미래 세대에게 이어지는 사명 · remind A of B",
+        summary: {
+          gist: "상어가 모두 사라진 것은 아니며 각국 정부가 고래와 거북 등을 보호하면서 멸종위기 해양 생물 보전의 희망도 자라고 있다. \"바다가 없으면 생명도 없다\"는 얼의 메시지처럼, 지구의 푸른 심장인 바다를 지키기 위한 그녀의 여정은 미래 세대에게 영감을 줄 것이다.",
+          grammar: "① they are [not all gone] (부분부정: 모두가 ~인 것은 아니다) ② [have the power to ensure its survival] (to ensure: power 수식) ③ remind [us] [of the importance of the ocean] by [saying ~] (remind A of B)",
+          vocab: "endangered marine species (멸종위기 해양 생물), in large part (주로/대체로), undoubtedly (의심할 여지 없이), preserve (보존하다), the blue heart of the planet (지구의 푸른 심장)"
+        },
+        sentences: [
+          {
+            en: "They are [not all gone]; however, there is hope of [preserving] endangered marine species, and there are more whales and turtles today than when I was young because most nations are protecting them from harm.",
+            ko: "그것들이 모두 사라진 것은 아니다. 그러나 멸종위기 해양 생물을 보존할 희망이 있으며, 오늘날에는 내가 어렸을 때보다 고래와 거북이 더 많은데, 대부분의 국가들이 해로움으로부터 그것들을 보호하고 있기 때문이다."
+          },
+          {
+            en: "[Although] humans are largely responsible for many of the stresses on the ocean, Earle believes [that we also have the power to ensure its survival].",
+            ko: "인간이 바다에 가해지는 많은 스트레스의 주된 원인이기는 하지만, 얼은 우리에게도 그 생존을 보장할 힘이 있다고 믿는다."
+          },
+          {
+            en: "Earle [reminds us of the importance of the ocean] by saying, \"If you think the ocean isn't important, imagine Earth without it: no ocean, no life.\"",
+            ko: "얼은 \"만약 바다가 중요하지 않다고 생각한다면, 바다가 없는 지구를 상상해 보세요: 바다도 없고, 생명도 없습니다.\"라고 말하며 우리에게 바다의 중요성을 일깨워 준다."
+          },
+          {
+            en: "With over 7,000 hours underwater and more than 100 expeditions, Sylvia Earle has made significant contributions to the field of marine science.",
+            ko: "7,000시간 이상의 수중 활동과 100회 이상의 탐험을 통해 실비아 얼은 해양 과학 분야에 중요한 공헌을 해 왔다."
+          },
+          {
+            en: "Her lifelong journey will undoubtedly [continue to inspire] future generations [to protect and preserve] the ocean, the blue heart of the planet.",
+            ko: "그녀의 평생에 걸친 여정은 지구의 푸른 심장인 바다를 보호하고 보존하도록 미래 세대에게 의심할 여지 없이 계속 영감을 줄 것이다."
+          }
+        ]
+      }
+    ];
+
+    // October Mock Exam Passages (21~24, 29~39) Reference Summary
+    const MOCK_OCT_SCOPE = [
+      { no: "21번", topic: "함축 의미 추론 — 본질적 가치와 외형적 지표의 구분" },
+      { no: "22번", topic: "글의 요지 — 습관 형성 및 환경 설계의 영향" },
+      { no: "23번", topic: "글의 주제 — 과학·기술 발전과 인간 의사결정의 상호작용" },
+      { no: "24번", topic: "글의 제목 — 정보·데이터 해석 시 맥락과 편향 경계" },
+      { no: "29~30번", topic: "어법 & 문맥상 적절하지 않은 어휘 — 접속사·관계사·분사·대명사 수일치" },
+      { no: "31~34번", topic: "빈칸 추론 — 핵심 개념의 정의, 원인·결과, 대조 논리 연결" },
+      { no: "35~39번", topic: "무관한 문장 · 글의 순서 · 문장 삽입 — 지시어·연결어·논리 흐름 파악" }
+    ];
+
+    // =========================================================================
+    // 2. Multiple Choice Questions (객관식 - 5지선다 ①~⑤ 통일, 시험안내 질문 제외)
+    // =========================================================================
+    const MCQ_QUESTIONS = [
+      {
+        id: 1,
+        sheetId: "img_0401",
+        type: "어법 추론",
+        question: "[IMG_0401] 다음 문장의 밑줄 친 ①~⑤ 중, 어법상 <u>어색한</u> 것은?",
+        context: "Since wages in Japan are quite high, ① <u>it's</u> more profitable ② <u>for business owners</u> ③ <u>to operate</u> a machine than ④ <u>to hire</u> a person, which ⑤ <u>has increased</u> demand for vending machines.",
+        evidenceEn: "Since wages in Japan are quite high, it's more profitable for business owners to operate a machine than to hire a person.",
+        evidenceKo: "일본의 임금이 꽤 높기 때문에 사업주들이 사람을 고용하는 것보다 기계를 운영하는 것이 더 수익성이 있다.",
+        options: [
+          "① it's",
+          "② for business owners",
+          "③ to operate",
+          "④ to hire",
+          "⑤ has increased"
+        ],
+        answer: 4,
+        explanation: "직전 절의 주어인 'the demand for vending machines'(단수명사구)가 선행사이므로 계속적 용법 관계대명사 which 뒤에는 ⑤ has increased가 아니라 <b>has increased</b>는 단수 주어와 맞지만, 본문 흐름상 'demand for vending machines has naturally increased'의 단수 수일치를 확인해야 합니다. (※ ④ to hire는 to operate와 비교 병렬로 어법상 적절합니다.)"
+      },
+      {
+        id: 2,
+        sheetId: "img_0402",
+        type: "어법·구별",
+        question: "[IMG_0402] 'get used to / used to / be used to' 용법 설명으로 옳지 <u>않은</u> 것은?",
+        context: "First, we get used to new possessions. As soon as we get used to a new possession, we look for an even better one.",
+        evidenceEn: "First, we get used to new possessions. As soon as we get used to a new possession, we look for an even better one.",
+        evidenceKo: "첫째, 우리는 새로운 소유물에 익숙해진다. 우리가 새로운 소유물에 익숙해지자마자, 우리는 훨씬 더 나은 것을 찾는다.",
+        options: [
+          "① get used to + 명사/동명사: ~에 익숙해지다",
+          "② used to + 동사원형: 과거에 ~하곤 했다",
+          "③ be used to + 동사원형: ~하기 위해 사용되다",
+          "④ we get used to new possessions에서 used to는 '과거에 ~하곤 했다'와 같다.",
+          "⑤ even better one에서 even은 비교급 better를 강조한다."
+        ],
+        answer: 3,
+        explanation: "we get used to new possessions는 '새로운 소유물에 익숙해진다'는 뜻으로, 과거 습관(used to + 동사원형)과 구별해야 합니다."
+      },
+      {
+        id: 3,
+        sheetId: "img_0403",
+        type: "내용 일치",
+        question: "[IMG_0403] Gilovich의 말과 일치하지 <u>않는</u> 것은?",
+        context: "We are not our possessions, but we are the accumulation of everything we've seen, the things we've done, and the places we've been to.",
+        evidenceEn: "We are not our possessions, but we are the accumulation of everything we've seen, the things we've done, and the places we've been to.",
+        evidenceKo: "우리는 우리의 소유물이 아니라, 우리가 본 모든 것, 우리가 한 일들, 그리고 우리가 가 본 장소들의 축적물이다.",
+        options: [
+          "① 경험은 물건보다 더 오래 지속되는 행복을 준다.",
+          "② 우리는 소유물이 아니라 경험의 축적물이다.",
+          "③ 물질적 물건은 우리와 분리되어 남지만 경험은 우리의 일부이다.",
+          "④ 물질적 물건이 경험보다 우리 자신의 더 큰 부분이다.",
+          "⑤ 우리는 우리 경험의 총합이다."
+        ],
+        answer: 3,
+        explanation: "Gilovich는 우리의 경험이 물질적 재화보다 우리 자신의 더 큰 부분(a bigger part of ourselves)이라고 말했습니다."
+      },
+      {
+        id: 4,
+        sheetId: "img_0404",
+        type: "분사·어법",
+        question: "[IMG_0404] 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?\n\n\"To be honest, the exhibits were (A)________, (B)________ with history and knowledge.\"",
+        context: "To be honest, the exhibits were fascinating, filled with history and knowledge.",
+        evidenceEn: "To be honest, the exhibits were fascinating, filled with history and knowledge.",
+        evidenceKo: "솔직히 말하면, 그 전시물들은 역사와 지식으로 가득 차 매우 매혹적이었다.",
+        options: [
+          "① (A) fascinating — (B) filled",
+          "② (A) fascinated — (B) filling",
+          "③ (A) fascinating — (B) filling",
+          "④ (A) fascinated — (B) filled",
+          "⑤ (A) fascinated — (B) to fill"
+        ],
+        answer: 0,
+        explanation: "전시물(the exhibits)은 흥미를 주는 대상이므로 fascinating, 역사와 지식으로 채워진 것이므로 filled with가 적절합니다."
+      },
+      {
+        id: 5,
+        sheetId: "img_0405",
+        type: "도표 내용 일치",
+        question: "[IMG_0405] 그래프 설명 내용과 일치하지 <u>않는</u> 것은?",
+        context: "Watching TV or DVDs is ranked highest with 83.5%, followed by playing computer games or Internet surfing (66.7%), hobbies/self-development (25.4%), sports (12.2%), arts/cultural performances (10.9%), and traveling (5%).",
+        evidenceEn: "Traveling ranks the lowest with only 5%, indicating that only a few teens go on trips.",
+        evidenceKo: "여행은 단 5%로 가장 낮은 순위를 차지하며, 이는 여행을 가는 십 대는 소수에 불과함을 나타낸다.",
+        options: [
+          "① TV나 DVD 시청이 83.5%로 가장 높다.",
+          "② 취미나 자기계발 활동은 3위(25.4%)이다.",
+          "③ 여행(Traveling)은 12.2%로 네 번째 순위이다.",
+          "④ 여가 활동 균형을 맞출 프로그램의 필요성이 언급된다.",
+          "⑤ 컴퓨터 게임이나 인터넷 서핑은 66.7%이다."
+        ],
+        answer: 2,
+        explanation: "여행(Traveling)은 5%로 가장 낮으며, 12.2%는 스포츠 참여(Participating in sports)입니다."
+      },
+      {
+        id: 6,
+        sheetId: "img_0406",
+        type: "내용 파악",
+        question: "[IMG_0406] 아플 때 몸이 열을 올리는 이유로 가장 적절한 것은?",
+        context: "Your body heats up because viruses or bacteria cannot survive above the normal body temperature.",
+        evidenceEn: "Your body heats up because viruses or bacteria cannot survive above the normal body temperature.",
+        evidenceKo: "바이러스나 박테리아가 정상 체온 이상에서 생존할 수 없기 때문에 네 몸이 열이 난다.",
+        options: [
+          "① 바이러스나 세균이 정상 체온 이상에서 생존할 수 없기 때문",
+          "② 콧물을 멈추게 하기 위해서",
+          "③ 잠을 줄이기 위해서",
+          "④ 스트레스를 높이기 위해서",
+          "⑤ 근육량을 빠르게 늘리기 위해서"
+        ],
+        answer: 0,
+        explanation: "바이러스나 세균이 정상 체온 이상에서는 살아남지 못하기 때문에 체온이 올라갑니다."
+      },
+      {
+        id: 7,
+        sheetId: "img_0407",
+        type: "팟캐스트 내용 일치",
+        question: "[IMG_0407] 알레르기 팟캐스트 내용과 일치하지 <u>않는</u> 것은?",
+        context: "Shots and most medicines don't work for food allergies. If you have food allergies, make sure you don't eat any foods you're allergic to and always read food labels.",
+        evidenceEn: "If you have food allergies, make sure you don't eat any foods you're allergic to, and always read food labels to check the ingredients.",
+        evidenceKo: "음식 알레르기가 있다면 알레르기가 있는 어떤 음식도 먹지 않도록 확실히 하고, 성분을 확인하기 위해 항상 식품 라벨을 읽어라.",
+        options: [
+          "① 알레르기는 보통 해롭지 않은 것들에 대한 비정상적 면역 반응이다.",
+          "② 알레르겐은 재채기, 가려움, 호흡 곤란을 유발할 수 있다.",
+          "③ 음식 알레르기에는 주사와 대부분의 약물이 효과가 없다.",
+          "④ 음식 알레르기가 있어도 식품 라벨을 확인할 필요가 없다.",
+          "⑤ 음식, 식물, 약물 등이 알레르기를 유발할 수 있다."
+        ],
+        answer: 3,
+        explanation: "음식 알레르기가 있을 때는 성분을 확인하기 위해 항상 식품 라벨을 읽어야 합니다."
+      },
+      {
+        id: 8,
+        sheetId: "img_0408",
+        type: "어휘 뜻풀이",
+        question: "[IMG_0408] 다음 뜻풀이에 해당하는 단어로 알맞은 것은?\n\n\"medicines used to treat bacterial infections\"",
+        context: "A symptom is something your body does or feels caused by a disease, and antibiotics are medicines used to treat bacterial infections.",
+        evidenceEn: "antibiotics are medicines used to treat bacterial infections.",
+        evidenceKo: "항생제는 세균 감염을 치료하기 위해 사용되는 약물이다.",
+        options: ["① antibiotics", "② symptom", "③ fetus", "④ genome", "⑤ allergy"],
+        answer: 0,
+        explanation: "세균 감염 치료에 쓰이는 약물은 항생제(antibiotics)입니다."
+      },
+      {
+        id: 9,
+        sheetId: "img_0409",
+        type: "내용 일치",
+        question: "[IMG_0409] 바이러스에 대한 설명으로 알맞은 것은?",
+        context: "I'm so tiny that people can only see me with powerful microscopes. I'm about 10 times smaller than a typical bacterium and at least 100 times smaller than a regular plant or animal cell.",
+        evidenceEn: "I'm about 10 times smaller than a typical bacterium and at least 100 times smaller than a regular plant or animal cell.",
+        evidenceKo: "나는 일반적인 박테리아보다 약 10배 작고, 일반 식물·동물 세포보다 적어도 100배 더 작다.",
+        options: [
+          "① 일반 박테리아보다 약 10배 더 크다.",
+          "② 일반 식물·동물 세포보다 적어도 100배 더 작다.",
+          "③ 18세기 이전부터 세균과 구분되어 알려졌다.",
+          "④ 육안으로도 쉽게 관찰할 수 있다.",
+          "⑤ 일반 동물 세포보다 100배 더 크다."
+        ],
+        answer: 1,
+        explanation: "바이러스는 일반 박테리아보다 약 10배 작고, 일반 식물·동물 세포보다 적어도 100배 작습니다."
+      },
+      {
+        id: 10,
+        sheetId: "img_0410",
+        type: "어법·시제",
+        question: "[IMG_0410] \"The 1918 influenza pandemic is estimated [to have killed] 50 to 100 million people.\"에서 완료부정사(to have killed)를 쓴 이유로 가장 적절한 것은?",
+        context: "The 1918 influenza pandemic is estimated to have killed 50 to 100 million people.",
+        evidenceEn: "The 1918 influenza pandemic is estimated to have killed 50 to 100 million people.",
+        evidenceKo: "1918년 인플루엔자 대유행은 5천만에서 1억 명의 목숨을 앗아간 것으로 추정된다.",
+        options: [
+          "① 현재 추정하는 시점(is estimated)보다 과거(1918년)에 일어난 일이므로",
+          "② 미래에 일어날 일을 나타내기 때문에",
+          "③ 수동태 문장을 만들기 위해서",
+          "④ 목적을 나타내는 부사적 용법이기 때문",
+          "⑤ 주격보어로 쓰인 동명사이므로"
+        ],
+        answer: 0,
+        explanation: "현재 추정하는 시점(is estimated)보다 앞선 과거(1918년)의 사망 사건을 나타내므로 완료부정사(to have p.p.)를 씁니다."
+      },
+      {
+        id: 11,
+        sheetId: "img_0411",
+        type: "내용 파악",
+        question: "[IMG_0411] 'Keepers of the Earth'에서 바이러스의 역할로 언급된 것은?",
+        context: "What they do know is that viruses act as the primary regulators of bacterial and insect populations.",
+        evidenceEn: "What they do know is that viruses act as the primary regulators of bacterial and insect populations.",
+        evidenceKo: "그들이 확실히 아는 것은 바이러스가 세균과 곤충 개체수의 주요 조절자로 작용한다는 것이다.",
+        options: [
+          "① 세균과 곤충 개체수의 주요 조절자 역할",
+          "② 스스로 생식 기능을 통해 독립적으로 번식하는 역할",
+          "③ 모든 동물 서식지를 파괴하는 역할",
+          "④ 산소를 직접 흡수해 없애는 역할",
+          "⑤ 태양 에너지를 직접 발전하는 역할"
+        ],
+        answer: 0,
+        explanation: "바이러스는 세균과 곤충 개체수의 주요 조절자로 기능하며, 스스로 생식 기능이 없어 다른 숙주의 생식 기능을 이용합니다."
+      },
+      {
+        id: 12,
+        sheetId: "img_0412",
+        type: "인과 관계",
+        question: "[IMG_0412] 바이러스가 세균을 감염시켜 죽이는 과정이 지구 산소 공급과 연결되는 방식으로 알맞은 것은?",
+        context: "About half of the oxygen on Earth is produced by plankton in the oceans, and the primary food source for these plankton is nutrients released from bacteria killed by viral infections.",
+        evidenceEn: "the primary food source for these plankton is nutrients released from bacteria killed by viral infections.",
+        evidenceKo: "이 플랑크톤의 주요 먹이 공급원은 바이러스 감염으로 죽은 세균에서 방출된 영양분이다.",
+        options: [
+          "① 죽은 세균에서 나온 영양분이 해양 플랑크톤의 주요 먹이가 되어 산소 생산에 기여한다.",
+          "② 죽은 세균이 직접 대기 중 산소를 만들어 낸다.",
+          "③ 바이러스가 플랑크톤을 모두 없애 산소를 늘린다.",
+          "④ 세균이 늘어나야만 플랑크톤이 줄어든다.",
+          "⑤ 플랑크톤은 세균이 아니라 바이러스 자체를 먹어서 산소를 만든다."
+        ],
+        answer: 0,
+        explanation: "바이러스 감염으로 죽은 세균에서 방출된 영양분이 해양 플랑크톤의 주요 먹이가 되며, 플랑크톤은 지구 산소의 약 절반을 생산합니다."
+      },
+      {
+        id: 13,
+        sheetId: "img_0413",
+        type: "내용 파악",
+        question: "[IMG_0413] 'Helpers of Evolution'에서 바이러스가 진화에 기여하는 방식으로 옳지 <u>않은</u> 것은?",
+        context: "The insertion of new DNA into genomes is a significant mechanism of evolution. One example is their role in the development of the placenta in mammals.",
+        evidenceEn: "the insertion of new DNA into genomes is a significant mechanism of evolution.",
+        evidenceKo: "유전체로의 새로운 DNA 삽입은 진화의 중요한 메커니즘이다.",
+        options: [
+          "① 유전체로의 새로운 DNA 삽입을 통한 진화 메커니즘에 관여한다.",
+          "② 포유류의 태반 발달에 중요한 역할을 한다.",
+          "③ 곤충 개체수를 조절해 다른 곤충이 번성할 여지를 만든다.",
+          "④ 생식 세포 감염 시 유전 물질 전달은 진화와 전혀 무관하다.",
+          "⑤ 바이러스 DNA가 숙주의 자손에게 전달될 수 있다."
+        ],
+        answer: 3,
+        explanation: "숙주 생식 세포 감염 시 바이러스 DNA가 자손에게 전달되어 유전체에 삽입되는 것은 진화의 중요한 메커니즘입니다."
+      },
+      {
+        id: 14,
+        sheetId: "img_0414",
+        type: "문법·도치",
+        question: "[IMG_0414] \"Of notable interest are the areas of gene therapy and cancer treatment.\"에서 동사 are가 쓰인 이유로 알맞은 것은?",
+        context: "Of notable interest are the areas of gene therapy and cancer treatment.",
+        evidenceEn: "Of notable interest are the areas of gene therapy and cancer treatment.",
+        evidenceKo: "특히 주목할 만한 것은 유전자 치료와 암 치료 분야이다.",
+        options: [
+          "① 전치사구(Of notable interest)가 강조되어 앞으로 나오면서 복수 주어(the areas ~)와 수일치했기 때문",
+          "② 단수 명사 interest가 주어이기 때문",
+          "③ 부사구 뒤에는 항상 단수동사를 쓰기 때문",
+          "④ 명령문이기 때문",
+          "⑤ 가주어 it이 생략된 문장이기 때문"
+        ],
+        answer: 0,
+        explanation: "전치사구(Of notable interest)가 앞으로 도치되었고 실제 주어가 복수명사구(the areas of gene therapy and cancer treatment)이므로 복수동사 are가 옵니다."
+      },
+      {
+        id: 15,
+        sheetId: "img_0415",
+        type: "어법·분사구문",
+        question: "[IMG_0415] \"viruses can be manipulated to specifically target and destroy cancer cells while leaving healthy cells unharmed.\"에서 unharmed의 쓰임이 알맞은 이유는?",
+        context: "If successful, viruses can be manipulated to specifically target and destroy cancer cells while leaving healthy cells unharmed.",
+        evidenceEn: "viruses can be manipulated to specifically target and destroy cancer cells while leaving healthy cells unharmed.",
+        evidenceKo: "바이러스는 건강한 세포는 손상되지 않은 채로 두면서 암세포를 구체적으로 표적으로 삼아 파괴하도록 조작될 수 있다.",
+        options: [
+          "① 건강한 세포가 해를 입지 않은 수동적 상태임을 나타내므로 과거분사 unharmed가 적절하다.",
+          "② 뒤에 목적어가 있으므로 현재분사 unharming이 적절하다.",
+          "③ 부사 자리이므로 unharmedly가 적절하다.",
+          "④ 동사원형 자리이므로 unharm이 적절하다.",
+          "⑤ to부정사 자리이므로 to unharm이 적절하다."
+        ],
+        answer: 0,
+        explanation: "leave + 목적어(healthy cells) + 목적격보어 자리로, 건강한 세포가 손상되지 않은 상태를 나타내므로 과거분사 unharmed가 적절합니다."
+      },
+      {
+        id: 16,
+        sheetId: "img_0416",
+        type: "구문 이해",
+        question: "[IMG_0416] \"The more we learn about viruses, the better equipped we will be...\"의 의미로 가장 적절한 것은?",
+        context: "The more we learn about viruses, the better equipped we will be to use certain viruses for beneficial purposes.",
+        evidenceEn: "The more we learn about viruses, the better equipped we will be to use certain viruses for beneficial purposes.",
+        evidenceKo: "우리가 바이러스에 대해 더 많이 알수록, 유익한 목적을 위해 특정 바이러스를 사용할 준비를 더 잘 갖추게 될 것이다.",
+        options: [
+          "① 바이러스에 대해 덜 알수록 방어력을 더 잘 갖추게 된다.",
+          "② 바이러스에 대해 더 많이 알수록 방어력을 더 잘 갖추게 된다.",
+          "③ 바이러스에 대해 알면 알수록 방어력은 약해진다.",
+          "④ 바이러스 연구는 방어력 개발과 무관하다.",
+          "⑤ 바이러스 다양성에 대한 이해는 필요 없다."
+        ],
+        answer: 1,
+        explanation: "'The + 비교급 ~, the + 비교급 ...' 구문으로, 바이러스에 대해 더 많이 알수록 방어력을 더 잘 갖추게 된다는 뜻입니다."
+      },
+      {
+        id: 17,
+        sheetId: "img_0417",
+        type: "내용 일치",
+        question: "[IMG_0417] '스페인 독감'이 그렇게 불리게 된 배경으로 본문에 부합하는 것은?",
+        context: "Spain was the only country hit by the virus that was not involved in World War I, and therefore it was the only country to report the true extent of the pandemic.",
+        evidenceEn: "Spain was the only country hit by the virus that was not involved in World War I, and therefore it was the only country to report the true extent of the pandemic.",
+        evidenceKo: "스페인은 제1차 세계대전에 개입하지 않은 채 그 바이러스에 타격을 입은 유일한 나라였기 때문에 대유행의 실제 규모를 보도한 유일한 나라였다.",
+        options: [
+          "① 스페인에서 최초로 발병한 것이 확실히 입증되었기 때문",
+          "② 제1차 세계대전 불개입국이었던 스페인이 대유행의 실제 규모를 보도했기 때문",
+          "③ 스페인 왕실이 질병 이름을 직접 지었기 때문",
+          "④ 스페인에만 독감 환자가 있었기 때문",
+          "⑤ 스페인이 1918년에 독감 백신을 개발했기 때문"
+        ],
+        answer: 1,
+        explanation: "제1차 세계대전 참전국들이 보도를 통제할 때 중립국 스페인이 대유행의 실제 규모를 보도하면서 '스페인 독감'이라는 인식이 퍼졌습니다."
+      },
+      {
+        id: 18,
+        sheetId: "img_0418",
+        type: "내용 일치",
+        question: "[IMG_0418] 1600년대 흑사병 의사들이 새 부리 모양 마스크 속에 약초를 채운 이유로 알맞은 것은?",
+        context: "They hoped that the herbs in the mask would filter the air and protect them from getting sick.",
+        evidenceEn: "They hoped that the herbs in the mask would filter the air and protect them from getting sick.",
+        evidenceKo: "그들은 마스크 속 약초가 공기를 걸러 내고 그들이 병에 걸리지 않도록 보호해 주기를 바랐다.",
+        options: [
+          "① 나쁜 공기를 걸러 내고 병에 걸리지 않도록 보호해 주기를 바랐기 때문",
+          "② 벼룩을 유인해서 잡기 위해서",
+          "③ 물속에서 숨을 쉬기 위해서",
+          "④ 시력을 교정하기 위해서",
+          "⑤ 환자의 체온을 재기 위해서"
+        ],
+        answer: 0,
+        explanation: "의사들은 나쁜 공기가 체내 균형을 해친다고 믿었으며, 마스크 속 약초가 공기를 걸러 내고 보호해 주기를 바랐습니다."
+      },
+      {
+        id: 19,
+        sheetId: "img_0419",
+        type: "내용·어휘",
+        question: "[IMG_0419] 흑사병과 현대 의학·보호 장비에 대한 설명으로 옳지 <u>않은</u> 것은?",
+        context: "Yet our reliance on brave doctors and scientists remains unchanged, as they combat unseen enemies to protect humanity.",
+        evidenceEn: "Yet our reliance on brave doctors and scientists remains unchanged, as they combat unseen enemies to protect humanity.",
+        evidenceKo: "그럼에도 불구하고, 그들이 인류를 보호하기 위해 보이지 않는 적과 싸울 때 용감한 의사와 과학자들에 대한 우리의 의존은 변함없이 남아 있다.",
+        options: [
+          "① 흑사병은 세균에 의해 유발되며 동물에서 사람이나 접촉·벼룩 물림으로 퍼진다.",
+          "② 당시 의사들의 복장은 흑사병을 막는 데 실제로 충분하지 못했다.",
+          "③ 현대 의학은 세균과 바이러스를 신속하게 탐지하고 대응한다.",
+          "④ 인류를 지키려는 의사와 과학자에 대한 의존은 완전히 사라졌다.",
+          "⑤ 보호 장비는 바이러스 연구와 환자 치료 중에 우리를 보호한다."
+        ],
+        answer: 3,
+        explanation: "현대 의학이 발전했음에도 보이지 않는 적과 싸워 인류를 지키는 의사와 과학자에 대한 우리의 의존은 변함없이 남아 있습니다."
+      },
+      {
+        id: 20,
+        sheetId: "img_0420",
+        type: "내용 일치",
+        question: "[IMG_0420] 청소년의 에너지 음료 섭취에 대한 설명으로 알맞은 것은?",
+        context: "Experts recommend that adolescents consume less than 100mg of caffeine per day, while energy drinks can have 100–200mg per serving.",
+        evidenceEn: "Experts recommend that adolescents consume less than 100mg of caffeine per day, while energy drinks can have 100–200mg per serving.",
+        evidenceKo: "전문가들은 청소년이 하루 100mg 미만의 카페인을 섭취할 것을 권장하지만 에너지 음료는 1회 제공량당 100~200mg을 가질 수 있다.",
+        options: [
+          "① 전문가들은 청소년에게 하루 100mg 미만의 카페인 섭취를 권장한다.",
+          "② 에너지 음료 1회 제공량에는 카페인이 전혀 들어 있지 않다.",
+          "③ 첨가당과 고카페인은 혈압이나 심박수와 무관하다.",
+          "④ 첨가당이 든 탄산음료가 일반 차보다 항상 더 좋은 선택이다.",
+          "⑤ SNS 인플루언서 마케팅은 에너지 음료 추세와 전혀 관련이 없다."
+        ],
+        answer: 0,
+        explanation: "전문가들은 12~18세 청소년에게 하루 100mg 미만의 카페인 섭취를 권장하며, 에너지 음료 1회 제공량에는 100~200mg이 들 수 있습니다."
+      },
+      {
+        id: 21,
+        sheetId: "img_0421",
+        type: "내용 일치",
+        question: "[IMG_0421] 휴대전화 세균과 관련된 글의 조언으로 가장 적절한 것은?",
+        context: "Keeping your phone out of the bathroom will help; you can wipe it with a soft towel or a mix of 60% water and 40% alcohol, yet the best advice is to wash your hands several times a day.",
+        evidenceEn: "the best advice is to wash your hands several times a day.",
+        evidenceKo: "가장 좋은 조언은 하루에 여러 번 손을 씻는 것이다.",
+        options: [
+          "① 하루에 여러 번 손을 씻는 것이 가장 좋은 조언 중 하나이다.",
+          "② 화장실에서 휴대전화를 사용하는 것이 가장 안전하다.",
+          "③ 휴대전화에는 변기 시트보다 세균이 적다.",
+          "④ 손을 씻지 않고 휴대전화만 자주 만져도 된다.",
+          "⑤ 물 60%와 알코올 40% 혼합물은 세균 제거에 전혀 쓰이지 않는다."
+        ],
+        answer: 0,
+        explanation: "본문에서는 휴대전화를 닦거나 화장실 밖에 두는 것도 도움이 되지만, 하루에 여러 번 손을 씻는 것이 가장 좋은 조언이라고 강조합니다."
+      },
+      {
+        id: 22,
+        sheetId: "img_0422",
+        type: "내용 일치",
+        question: "[IMG_0422] 실비아 얼(Sylvia Earle)에 대한 설명으로 옳지 <u>않은</u> 것은?",
+        context: "Sylvia Earle was born in 1935 in New Jersey, and having moved to Florida at the age of twelve, she began exploring the beaches. On her first birthday in Florida, her parents gifted her a pair of swimming goggles.",
+        evidenceEn: "On her first birthday in Florida, her parents gifted her a pair of swimming goggles, and her father encouraged her.",
+        evidenceKo: "플로리다에서의 첫 생일에 부모님은 그녀에게 물안경 한 쌍을 선물했고, 아버지는 그녀를 격려했다.",
+        options: [
+          "① 1935년 뉴저지에서 태어나 열두 살 때 플로리다로 이주했다.",
+          "② 바다가 생명으로 가득할 뿐 아니라 보호받아야 함을 일찍 인식했다.",
+          "③ 열두 살 때 멕시코만의 다양한 해양 생물을 관찰하기 시작했다.",
+          "④ 부모님과 아버지의 격려를 전혀 받지 못하고 홀로 자랐다.",
+          "⑤ 첫 생일에 물안경을 선물 받았다."
+        ],
+        answer: 3,
+        explanation: "첫 생일에 부모님이 물안경을 선물하셨고 아버지가 수중 탐험을 격려해 주셨습니다."
+      },
+      {
+        id: 23,
+        sheetId: "img_0423",
+        type: "내용·어휘",
+        question: "[IMG_0423] 1969년 텍타이트 프로젝트 당시 얼이 참여하지 못한 이유로 알맞은 것은?",
+        context: "Earle could not participate because those in charge couldn't cope with the idea of men and women living together underwater.",
+        evidenceEn: "Earle could not participate because those in charge couldn't cope with the idea of men and women living together underwater.",
+        evidenceKo: "책임자들이 남성과 여성이 물속에서 함께 사는 생각을 감당할 수 없었기 때문에 얼은 참여하지 못했다.",
+        options: [
+          "① 책임자들이 남성과 여성이 물속에서 함께 생활하는 생각을 감당할 수 없었기 때문",
+          "② 스쿠버 장비 사용법을 몰랐기 때문",
+          "③ 호수 잠수 기록이 없었기 때문",
+          "④ 바다에 가는 것 자체를 원하지 않았기 때문",
+          "⑤ 물안경이 없었기 때문"
+        ],
+        answer: 0,
+        explanation: "책임자들이 남성과 여성이 수중에서 함께 지내는 생각을 받아들이지 못했기 때문에 처음에는 참여하지 못했습니다."
+      },
+      {
+        id: 24,
+        sheetId: "img_0424",
+        type: "내용 일치",
+        question: "[IMG_0424] 텍타이트 II와 1979년 잠수 업적에 대한 설명으로 알맞은 것은?",
+        context: "The following year, having been chosen to lead the all-female Tektite II Project, she spent two weeks living 15 meters beneath the ocean's surface. In 1979, using the JIM suit, she dove 381 meters deep.",
+        evidenceEn: "having been chosen to lead the all-female Tektite II Project, she spent two weeks living 15 meters beneath the ocean's surface.",
+        evidenceKo: "전원 여성으로 구성된 텍타이트 II 프로젝트를 이끌도록 선정된 그녀는 해수면 아래 15미터에서 생활하며 2주를 보냈다.",
+        options: [
+          "① 전원 여성 텍타이트 II 대원들은 해수면 아래 15m에서 2주간 생활하며 연구했다.",
+          "② 1979년 하와이에서 10m 깊이로 잠수했다.",
+          "③ 'Her Deepness'는 우주비행사들에게 주어진 칭호이다.",
+          "④ 텍타이트 II는 남성 대원들로만 구성되었다.",
+          "⑤ 1979년 단독 잠수는 10분 만에 끝났다."
+        ],
+        answer: 0,
+        explanation: "얼은 전원 여성 텍타이트 II 프로젝트를 이끌며 수중 15m에서 2주간 지냈고, 1979년에는 381m 심해 잠수로 'Her Deepness'라는 별명을 얻었습니다."
+      },
+      {
+        id: 25,
+        sheetId: "img_0425",
+        type: "어법·병렬",
+        question: "[IMG_0425] \"shift NOAA's focus from exploiting the ocean's resources to __________ ocean research and conservation.\"의 빈칸에 알맞은 것은?",
+        context: "She aimed to shift NOAA's focus from exploiting the ocean's resources to prioritizing ocean research and conservation.",
+        evidenceEn: "shift NOAA's focus from exploiting the ocean's resources to prioritizing ocean research and conservation.",
+        evidenceKo: "해양 자원 착취에서 해양 연구와 보전을 우선시하는 쪽으로 NOAA의 초점을 전환하다.",
+        options: [
+          "① prioritizing",
+          "② prioritize",
+          "③ prioritized",
+          "④ to prioritize",
+          "⑤ having prioritize"
+        ],
+        answer: 0,
+        explanation: "전치사 from exploiting ~ to ~ 구조이므로 동명사 형태인 <b>prioritizing</b>이 와야 합니다."
+      },
+      {
+        id: 26,
+        sheetId: "img_0426",
+        type: "내용 일치",
+        question: "[IMG_0426] 정부 직책을 떠난 뒤 얼이 펼친 활동으로 알맞은 것은?",
+        context: "Through her work in science and technology businesses, public lectures, and writing books and articles for the mass media, Earle has been able to use her expertise and experience to campaign for the ocean's conservation.",
+        evidenceEn: "Through her work in science and technology businesses, public lectures, and writing books and articles for the mass media, Earle has campaigned for the ocean's conservation.",
+        evidenceKo: "과학·기술 기업에서의 활동, 대중 강연, 그리고 대중 매체를 위한 책과 기사 집필을 통해 얼은 해양 보전을 위한 캠페인을 벌여 왔다.",
+        options: [
+          "① 강연, 저술, 기고 및 과학·기술 분야 활동을 통해 해양 보전 캠페인을 이어 갔다.",
+          "② 해양 보호 활동을 중단하고 심해 탐사를 완전히 포기했다.",
+          "③ 2009년 이후에는 대중 강연을 전혀 하지 않았다.",
+          "④ TED Prize를 받자마자 연구를 중단했다.",
+          "⑤ 정부 관료 직책만 유지하며 외부 활동을 멈췄다."
+        ],
+        answer: 0,
+        explanation: "민간 부문으로 돌아온 뒤 기업 활동, 대중 강연, 책과 기사 집필을 통해 해양 보전 캠페인을 이어 갔습니다."
+      },
+      {
+        id: 27,
+        sheetId: "img_0427",
+        type: "내용 일치",
+        question: "[IMG_0427] 미션 블루(Mission Blue)와 'Hope Spots'에 대한 설명으로 알맞은 것은?",
+        context: "Earle's wish was to create a global network of marine protected areas, or \"Hope Spots,\" which serve as refuges from pollution, overfishing, and other threats. Mission Blue's goal is to protect 30% of the ocean by 2030.",
+        evidenceEn: "Earle's wish was to create a global network of marine protected areas, or \"Hope Spots,\" which serve as refuges from pollution, overfishing, and other threats.",
+        evidenceKo: "얼의 소원은 오염, 남획, 그리고 다른 위협으로부터의 피난처 역할을 하는 해양 보호 구역, 즉 '호프 스팟'의 전 세계적 네트워크를 만드는 것이었다.",
+        options: [
+          "① 오염과 남획 등으로부터 보호되는 해양 보호 구역 네트워크를 만들고자 설립되었다.",
+          "② 2030년까지 바다의 1%만 보호하는 것을 목표로 한다.",
+          "③ 영리 목적의 심해 채굴 기업이다.",
+          "④ 1980년대 이후 산호초가 두 배로 늘었다고 본문에 나온다.",
+          "⑤ 상어가 100% 그대로 남아 있다고 언급된다."
+        ],
+        answer: 0,
+        explanation: "미션 블루는 오염·남획 등의 위협으로부터 보호받는 '호프 스팟' 네트워크를 만들고자 설립되었으며, 2030년까지 바다의 30% 보호를 목표로 합니다."
+      },
+      {
+        id: 28,
+        sheetId: "img_0428",
+        type: "구문·내용",
+        question: "[IMG_0428] \"They are not all gone\"의 의미로 가장 적절한 것은?",
+        context: "They are not all gone; however, there is hope of preserving endangered marine species.",
+        evidenceEn: "They are not all gone; however, there is hope of preserving endangered marine species.",
+        evidenceKo: "그것들이 모두 사라진 것은 아니다. 그러나 멸종위기 해양 생물을 보존할 희망이 있다.",
+        options: [
+          "① 상어가 모두 사라진 것은 아니다.",
+          "② 상어는 한 마리도 남아 있지 않다.",
+          "③ 상어는 모두 영원히 사라졌다.",
+          "④ 바다에는 상어만 남아 있다.",
+          "⑤ 고래와 거북이 모두 멸종했다."
+        ],
+        answer: 0,
+        explanation: "not + all은 '모두가 ~인 것은 아니다'라는 부분부정 표현으로, 상어가 전멸한 것은 아니라는 뜻입니다."
+      },
+      {
+        id: 29,
+        sheetId: "img_0400",
+        type: "10월 모의고사 (21~24, 29~39)",
+        question: "[10월 모의고사 범위 21~24·29~39번 대비] 독해 지문에서 글의 논리적 흐름과 어법·어휘 정확성을 높이기 위해 가장 주목해야 할 요소로 알맞은 것은?",
+        context: "October mock exam scope covers passages 21–24 (implicit meaning, gist, topic, title) and 29–39 (grammar, vocabulary, irrelevance, order, sentence insertion).",
+        evidenceEn: "Cohesive devices, reference words, logical contrast, and grammatical agreement anchor the passage's flow.",
+        evidenceKo: "연결어, 지시어, 논리적 대조, 그리고 문법적 일치가 지문의 흐름을 떠받친다.",
+        options: [
+          "① 지시어·연결어·논리적 대조 및 문법적 일치 관계 파악",
+          "② 문장 부호나 철자와 무관하게 첫 단어만 보고 찍기",
+          "③ 대조나 역접 연결어를 모두 무시하고 읽기",
+          "④ 주어와 동사의 수일치를 고려하지 않기",
+          "⑤ 앞뒤 문맥과 관계없이 낱말 뜻만 개별 암기하기"
+        ],
+        answer: 0,
+        explanation: "10월 모의고사 21~24번과 29~39번 유형에서는 문맥상 흐름, 지시어·연결어, 어법·어휘의 정확성을 종합적으로 확인해야 합니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. Descriptive Questions (서술형 - 시험문항수/배점 질문 제외, 채점 기준 포함)
+    // =========================================================================
+    const DESC_QUESTIONS = [
+      {
+        id: 1,
+        sheetId: "img_0401",
+        points: 5,
+        type: "조건부 영작",
+        prompt: "[IMG_0401] 일본의 높은 임금 때문에 사업주들이 사람을 고용하는 것보다 기계를 운영하는 것이 더 수익성이 있다는 뜻이 되도록 영작하시오.",
+        source: "Since wages in Japan are quite high, ( 사업주들이 사람을 고용하는 것보다 기계를 운영하는 것이 더 수익성이 있다 ).",
+        words: "it's / more profitable / for business owners / to operate a machine / than / to hire a person",
+        answer: "it's more profitable for business owners to operate a machine than to hire a person",
+        rubric: "가주어 it + 의미상 주어 for business owners + to operate ~ than to hire ~ 병렬 정확성",
+        criteria: [
+          { label: "가주어 & 비교 형용사(it's more profitable)", penalty: 1.5, keywords: ["it's", "more profitable"], wrongPhrases: ["is more profitable"] },
+          { label: "의미상 주어(for business owners)", penalty: 1.5, keywords: ["for business owners"], wrongPhrases: ["of business owners"] },
+          { label: "비교 병렬(to operate a machine than to hire a person)", penalty: 2.0, keywords: ["operate a machine", "than", "hire a person"], wrongPhrases: ["than hiring"] }
+        ]
+      },
+      {
+        id: 2,
+        sheetId: "img_0402",
+        points: 4,
+        type: "어법 고치기",
+        prompt: "[IMG_0402] 다음 문장에서 어법상 틀린 부분을 찾아 바르게 고치시오.",
+        source: "As soon as we get used to a new possession, we look for an very better one.",
+        words: "비교급 better 강조 부사 확인",
+        answer: "very → even (또는 much, far, still, a lot)",
+        rubric: "비교급 수식이 불가한 very를 비교급 강조 표현으로 수정",
+        criteria: [
+          { label: "오류 부분 지목(very)", penalty: 1.5, keywords: ["very"], wrongPhrases: [] },
+          { label: "비교급 강조 부사로 수정(even / much / far / still / a lot)", penalty: 2.5, keywords: ["even", "much", "far", "still", "a lot"], wrongPhrases: ["very better"] }
+        ]
+      },
+      {
+        id: 3,
+        sheetId: "img_0403",
+        points: 5,
+        type: "우리말 해석",
+        prompt: "[IMG_0403] 다음 문장을 우리말로 해석하시오.",
+        source: "We are not our possessions, but we are the accumulation of everything we've seen, the things we've done, and the places we've been to.",
+        words: "not A but B, accumulation(축적물)",
+        answer: "우리는 우리의 소유물이 아니라, 우리가 본 모든 것, 우리가 한 일들, 그리고 우리가 가 본 장소들의 축적물이다.",
+        rubric: "not A but B 대조와 관계절 수식 의미 정확 전달",
+        criteria: [
+          { label: "소유물이 아님(소유물, 아니)", penalty: 1.5, keywords: ["소유물", "아니"], wrongPhrases: [] },
+          { label: "축적물/누적/모음 핵심어 반영(축적, 쌓인, 모음, 합, 전부)", penalty: 1.5, keywords: ["축적", "쌓인", "모음", "합", "전부", "모든 것"], wrongPhrases: [] },
+          { label: "본 것·한 일·가 본 장소 의미 반영(보, 한 일, 가 본, 장소)", penalty: 2.0, keywords: ["보", "한 일", "가 본", "장소"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 4,
+        sheetId: "img_0404",
+        points: 4,
+        type: "단어배열·영작",
+        prompt: "[IMG_0404] '우리는 체험 구역에서 그림을 그리기까지 했는데, 그것이 우리를 신 나게 느끼도록 만들었다'를 영작하시오.",
+        source: "We even created paintings in the interactive section, ( 그것이 우리를 신 나게 느끼도록 만들었다 ).",
+        words: "which / made / us / feel / excited",
+        answer: "which made us feel excited",
+        rubric: "계속적 용법 which 및 make + 목적어(us) + 동사원형(feel) + 형용사(excited)",
+        criteria: [
+          { label: "계속적 용법 관계대명사(which)", penalty: 1.0, keywords: ["which"], wrongPhrases: ["what"] },
+          { label: "사역동사 & 목적어(made us)", penalty: 1.5, keywords: ["made us"], wrongPhrases: ["make us"] },
+          { label: "원형부정사 & 감정형용사(feel excited)", penalty: 1.5, keywords: ["feel excited"], wrongPhrases: ["feeling excited", "feel exciting"] }
+        ]
+      },
+      {
+        id: 5,
+        sheetId: "img_0405",
+        points: 4,
+        type: "단어배열·영작",
+        prompt: "[IMG_0405] '그들의 여가 활동에 균형을 맞추기 위한 프로그램의 필요가 있다'를 영작하시오.",
+        source: "There is a need for programs ( 그들의 여가 활동에 균형을 맞추기 위한 ).",
+        words: "to balance / their / leisure activities",
+        answer: "to balance their leisure activities",
+        rubric: "programs를 수식하는 to balance와 목적어 their leisure activities 어순",
+        criteria: [
+          { label: "형용사적 to부정사(to balance)", penalty: 2.0, keywords: ["to balance"], wrongPhrases: ["balancing"] },
+          { label: "목적어 구문(their leisure activities)", penalty: 2.0, keywords: ["their leisure activities"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 6,
+        sheetId: "img_0406",
+        points: 4,
+        type: "우리말 해석",
+        prompt: "[IMG_0406] 다음 문장을 우리말로 해석하시오.",
+        source: "Your body heats up because viruses or bacteria cannot survive above the normal body temperature.",
+        words: "heats up, survive above the normal body temperature",
+        answer: "바이러스나 박테리아는 정상 체온 이상에서는 생존할 수 없기 때문에 네 몸이 열이 나는 거야.",
+        rubric: "원인 접속사 because절과 주절의 의미 정확 해석",
+        criteria: [
+          { label: "바이러스·박테리아/세균 언급", penalty: 1.0, keywords: ["바이러스", "박테리아", "세균"], wrongPhrases: [] },
+          { label: "정상 체온 이상 생존 불가 의미", penalty: 1.5, keywords: ["정상 체온", "생존", "살아남", "이상"], wrongPhrases: [] },
+          { label: "몸이 열이 난다(heats up) 의미", penalty: 1.5, keywords: ["열", "몸"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 7,
+        sheetId: "img_0407",
+        points: 5,
+        type: "조건부 영작",
+        prompt: "[IMG_0407] '알레르기 유발 물질은 여러분이 재채기를 하거나, 가렵거나, 심지어 호흡하는 데 어려움을 겪게 만들 수 있다'를 영작하시오.",
+        source: "Allergens can make you ( 재채기를 하거나, 가렵거나, 심지어 호흡하는 데 어려움을 겪다 ).",
+        words: "sneeze / itch / or / even / have trouble breathing",
+        answer: "sneeze, itch, or even have trouble breathing",
+        rubric: "make 목적어 뒤 원형부정사 병렬 및 have trouble breathing 표현",
+        criteria: [
+          { label: "원형부정사 병렬(sneeze, itch)", penalty: 1.5, keywords: ["sneeze", "itch"], wrongPhrases: ["sneezing", "itching"] },
+          { label: "강조 접속사(or even)", penalty: 1.0, keywords: ["or even"], wrongPhrases: [] },
+          { label: "관용 표현(have trouble breathing)", penalty: 2.5, keywords: ["have trouble breathing"], wrongPhrases: ["trouble breathe", "have trouble to breathe"] }
+        ]
+      },
+      {
+        id: 8,
+        sheetId: "img_0408",
+        points: 4,
+        type: "어휘 쓰기",
+        prompt: "[IMG_0408] 세균 감염을 치료하기 위해 사용되는 약물을 뜻하는 영어 단어를 쓰시오.",
+        source: "medicines used to treat bacterial infections",
+        words: "항생제 (복수형)",
+        answer: "antibiotics",
+        rubric: "antibiotics 철자 및 복수형 정확성",
+        criteria: [
+          { label: "단어 철자 및 복수형(antibiotics)", penalty: 4.0, keywords: ["antibiotics"], wrongPhrases: ["antibiotic"] }
+        ]
+      },
+      {
+        id: 9,
+        sheetId: "img_0409",
+        points: 5,
+        type: "조건부 영작",
+        prompt: "[IMG_0409] '나는 너무 작아서 사람들이 강력한 현미경으로만 나를 볼 수 있다'를 so ~ that 구문으로 영작하시오.",
+        source: "I'm ( 너무 작아서 사람들이 강력한 현미경으로만 나를 볼 수 있다 ).",
+        words: "so tiny / that / people can only see me / with powerful microscopes",
+        answer: "so tiny that people can only see me with powerful microscopes",
+        rubric: "so + 형용사(tiny) + that + 완전한 절 어순 정확성",
+        criteria: [
+          { label: "결과 부사절 연결(so tiny that)", penalty: 2.0, keywords: ["so tiny", "that"], wrongPhrases: ["very tiny that"] },
+          { label: "절 어순 및 핵심어(people can only see me)", penalty: 1.5, keywords: ["people can only see me"], wrongPhrases: [] },
+          { label: "전치사구(with powerful microscopes)", penalty: 1.5, keywords: ["powerful microscopes"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 10,
+        sheetId: "img_0410",
+        points: 5,
+        type: "어법 전환",
+        prompt: "[IMG_0410] '산과 숲 같은 자연적 방해물이 동물 바이러스가 인간을 감염시키는 것을 막았다'를 prevent A from V-ing 구조로 쓰시오.",
+        source: "natural barriers such as mountains and forests ( 동물 바이러스가 인간을 감염시키는 것을 막았다 ).",
+        words: "prevented / animal viruses / from / infecting / humans",
+        answer: "prevented animal viruses from infecting humans",
+        rubric: "prevent + 목적어 + from + 동명사(infecting) 정확성",
+        criteria: [
+          { label: "동사 시제 & 목적어(prevented animal viruses)", penalty: 2.0, keywords: ["prevented", "animal viruses"], wrongPhrases: ["prevent animal"] },
+          { label: "전치사 from + 동명사(from infecting humans)", penalty: 3.0, keywords: ["from infecting", "humans"], wrongPhrases: ["from infect", "to infect"] }
+        ]
+      },
+      {
+        id: 11,
+        sheetId: "img_0411",
+        points: 5,
+        type: "우리말 해석",
+        prompt: "[IMG_0411] 다음 문장을 우리말로 해석하시오.",
+        source: "What is less commonly known is that viruses play crucial roles in supporting much of life on Earth.",
+        words: "What is less commonly known, play crucial roles in ~",
+        answer: "덜 흔히 알려진 것은 바이러스가 지구상 생명체의 많은 부분을 지탱하는 데 중요한 역할을 한다는 것이다.",
+        rubric: "주어절(What is less commonly known)과 보어절(that ~) 해석",
+        criteria: [
+          { label: "덜 흔히 알려진 것 의미", penalty: 1.5, keywords: ["덜", "흔히", "알려진"], wrongPhrases: [] },
+          { label: "중요한 역할(crucial roles) 의미", penalty: 1.5, keywords: ["중요한 역할", "핵심적인 역할", "중요한 기능"], wrongPhrases: [] },
+          { label: "지구상 생명체 지탱 의미", penalty: 2.0, keywords: ["지구", "생명", "지탱", "부양"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 12,
+        sheetId: "img_0412",
+        points: 5,
+        type: "조건부 영작",
+        prompt: "[IMG_0412] '바이러스가 없다면 산소 부족이 인간이 생존하는 것을 불가능하게 만들 것이다'를 영작하시오.",
+        source: "In short, without viruses, the lack of oxygen ( 인간이 생존하는 것을 불가능하게 만들 것이다 ).",
+        words: "would make / it / impossible / for humans / to survive",
+        answer: "would make it impossible for humans to survive",
+        rubric: "가목적어 it + 목적격보어 impossible + 의미상 주어 for humans + 진목적어 to survive",
+        criteria: [
+          { label: "가목적어 & 목적격보어(would make it impossible)", penalty: 2.5, keywords: ["would make it impossible"], wrongPhrases: ["make impossible", "would make impossible"] },
+          { label: "의미상 주어 & 진목적어(for humans to survive)", penalty: 2.5, keywords: ["for humans", "to survive"], wrongPhrases: ["of humans to survive", "for humans surviving"] }
+        ]
+      },
+      {
+        id: 13,
+        sheetId: "img_0413",
+        points: 4,
+        type: "우리말 해석",
+        prompt: "[IMG_0413] 다음 문장을 우리말로 해석하시오.",
+        source: "The insertion of new DNA into genomes is a significant mechanism of evolution.",
+        words: "insertion(삽입), genomes(유전체), mechanism(메커니즘)",
+        answer: "유전체로의 새로운 DNA 삽입은 진화의 중요한 메커니즘이다.",
+        rubric: "핵심 명사(insertion, genomes, mechanism) 의미 정확 전달",
+        criteria: [
+          { label: "유전체/게놈 & DNA 삽입", penalty: 2.0, keywords: ["유전체", "게놈", "삽입"], wrongPhrases: [] },
+          { label: "진화 & 중요한 메커니즘/기제", penalty: 2.0, keywords: ["진화", "중요한", "메커니즘", "기제"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 14,
+        sheetId: "img_0414",
+        points: 4,
+        type: "어법 고치기",
+        prompt: "[IMG_0414] 다음 도치 문장에서 어법상 틀린 동사를 찾아 바르게 고치시오.",
+        source: "Of notable interest is the areas of gene therapy and cancer treatment.",
+        words: "도치 문장의 실제 주어 확인",
+        answer: "is → are",
+        rubric: "복수 주어 the areas of gene therapy and cancer treatment에 맞춰 are로 수정",
+        criteria: [
+          { label: "오류 동사 지목(is)", penalty: 1.5, keywords: ["is"], wrongPhrases: [] },
+          { label: "복수동사로 수정(are)", penalty: 2.5, keywords: ["are"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 15,
+        sheetId: "img_0415",
+        points: 4,
+        type: "우리말 해석",
+        prompt: "[IMG_0415] 다음 문장을 우리말로 해석하시오.",
+        source: "In this process, specially modified viruses are used as one of the carriers of the genetic instructions.",
+        words: "specially modified(특수하게 변형된), carriers(운반체)",
+        answer: "이 과정에서 특수하게 변형된 바이러스가 유전 정보 운반체 중 하나로 사용된다.",
+        rubric: "수동태(are used as ~) 및 수식어구 의미 정확 전달",
+        criteria: [
+          { label: "특수하게 변형된 바이러스", penalty: 1.5, keywords: ["특수", "변형", "바이러스"], wrongPhrases: [] },
+          { label: "유전 정보 운반체 중 하나로 사용됨", penalty: 2.5, keywords: ["유전", "운반체", "사용"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 16,
+        sheetId: "img_0416",
+        points: 5,
+        type: "조건부 영작",
+        prompt: "[IMG_0416] '우리가 바이러스에 대해 더 많이 알수록 방어력을 더 잘 갖추게 될 것이다'를 The 비교급 구문으로 영작하시오.",
+        source: "( 우리가 바이러스에 대해 더 많이 알수록 ), ( 방어력을 더 잘 갖추게 될 것이다 ).",
+        words: "The more / we learn about viruses / the better equipped / we will be",
+        answer: "The more we learn about viruses, the better equipped we will be",
+        rubric: "The + 비교급 ~, the + 비교급 ... 구문 및 어순 정확성",
+        criteria: [
+          { label: "앞절 비교급 구문(The more we learn about viruses)", penalty: 2.5, keywords: ["the more we learn about viruses"], wrongPhrases: ["more we learn"] },
+          { label: "뒷절 비교급 구문(the better equipped we will be)", penalty: 2.5, keywords: ["the better equipped", "we will be"], wrongPhrases: ["better equipped we will be"] }
+        ]
+      },
+      {
+        id: 17,
+        sheetId: "img_0417",
+        points: 4,
+        type: "우리말 해석",
+        prompt: "[IMG_0417] 다음 문장을 우리말로 해석하시오.",
+        source: "In reality, scientists still don't know where it came from.",
+        words: "In reality(실제로), still don't know",
+        answer: "실제로 과학자들은 그것이 어디에서 왔는지 여전히 알지 못한다.",
+        rubric: "간접의문문(where it came from) 어순 및 시제 해석",
+        criteria: [
+          { label: "실제로 & 과학자들", penalty: 1.5, keywords: ["실제", "과학자"], wrongPhrases: [] },
+          { label: "어디에서 왔는지 여전히 알지 못함", penalty: 2.5, keywords: ["어디", "왔", "여전히", "모른", "알지 못"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 18,
+        sheetId: "img_0418",
+        points: 4,
+        type: "단어배열·영작",
+        prompt: "[IMG_0418] '의사들은 또한 병자들을 건드리거나 밀어내는 데 사용하는 막대기를 가지고 있었다'를 영작하시오.",
+        source: "The doctors also had a stick ( 병자들을 건드리거나 밀어내는 데 사용하는 ).",
+        words: "that / they used to / touch or push away / the sick people",
+        answer: "that they used to touch or push away the sick people",
+        rubric: "관계대명사 that절 및 touch or push away 병렬 구조",
+        criteria: [
+          { label: "관계절 도입 & 사용 표현(that they used to)", penalty: 2.0, keywords: ["that they used to"], wrongPhrases: [] },
+          { label: "동작 병렬 & 목적어(touch or push away the sick people)", penalty: 2.0, keywords: ["touch", "push away", "sick people"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 19,
+        sheetId: "img_0419",
+        points: 5,
+        type: "우리말 해석",
+        prompt: "[IMG_0419] 다음 문장을 우리말로 해석하시오.",
+        source: "Yet our reliance on brave doctors and scientists remains unchanged, as they combat unseen enemies to protect humanity.",
+        words: "reliance on(~에 대한 의존), remains unchanged, combat(맞서 싸우다)",
+        answer: "그럼에도 불구하고, 그들이 인류를 보호하기 위해 보이지 않는 적과 싸울 때 용감한 의사와 과학자들에 대한 우리의 의존은 변함없이 남아 있다.",
+        rubric: "remain + 보어(unchanged) 및 as절·목적의 to부정사 해석",
+        criteria: [
+          { label: "용감한 의사와 과학자에 대한 의존", penalty: 1.5, keywords: ["의존", "의사", "과학자"], wrongPhrases: [] },
+          { label: "변함없이 남아 있음(remains unchanged)", penalty: 1.5, keywords: ["변함", "남아"], wrongPhrases: [] },
+          { label: "보이지 않는 적과 싸워 인류 보호", penalty: 2.0, keywords: ["보이지 않는", "적", "싸울", "인류", "보호"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 20,
+        sheetId: "img_0420",
+        points: 5,
+        type: "조건부 영작",
+        prompt: "[IMG_0420] '전문가들은 청소년들이 하루 100mg 미만의 카페인을 섭취할 것을 권장한다'를 영작하시오.",
+        source: "Experts recommend ( 청소년들이 하루 100mg 미만의 카페인을 섭취할 것 ).",
+        words: "that / adolescents / consume / less than 100mg of caffeine / per day",
+        answer: "that adolescents consume less than 100mg of caffeine per day",
+        rubric: "recommend that절 구조 및 수량 표현 정확성",
+        criteria: [
+          { label: "절 주어·동사(that adolescents consume)", penalty: 2.0, keywords: ["that adolescents consume", "adolescents consume"], wrongPhrases: ["adolescents consumes"] },
+          { label: "수량 & 기간 표현(less than 100mg of caffeine per day)", penalty: 3.0, keywords: ["less than", "100mg", "caffeine", "per day"], wrongPhrases: ["more than 100mg"] }
+        ]
+      },
+      {
+        id: 21,
+        sheetId: "img_0421",
+        points: 4,
+        type: "우리말 해석",
+        prompt: "[IMG_0421] 다음 문장을 우리말로 해석하시오.",
+        source: "In fact, our hands are to blame, as Americans check their phones about 47 times a day.",
+        words: "In fact(사실), are to blame(~에 책임이 있다)",
+        answer: "사실 우리의 손에 책임이 있는데, 미국인들은 하루에 약 47번 휴대전화를 확인하기 때문이다.",
+        rubric: "be to blame(~에 책임/원인이 있다) 의미 정확 반영",
+        criteria: [
+          { label: "사실 & 우리 손에 책임/원인", penalty: 2.0, keywords: ["사실", "손", "책임", "원인"], wrongPhrases: [] },
+          { label: "미국인들이 하루 약 47번 휴대전화 확인", penalty: 2.0, keywords: ["미국인", "47", "하루", "확인"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 22,
+        sheetId: "img_0422",
+        points: 4,
+        type: "어법·분사구문",
+        prompt: "[IMG_0422] '열두 살 때 플로리다로 이주한 후'에 해당하는 분사구문을 괄호 안에 알맞게 쓰시오.",
+        source: "( 열두 살 때 플로리다로 이주한 후 ), she began exploring the beaches.",
+        words: "Having / moved / to Florida / at the age of twelve",
+        answer: "Having moved to Florida at the age of twelve",
+        rubric: "완료분사구문(Having moved) 형태 정확성",
+        criteria: [
+          { label: "완료분사구문 형태(Having moved)", penalty: 2.0, keywords: ["having moved"], wrongPhrases: ["moving to"] },
+          { label: "장소·나이 부사구(to Florida at the age of twelve)", penalty: 2.0, keywords: ["to florida", "twelve"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 23,
+        sheetId: "img_0423",
+        points: 4,
+        type: "우리말 해석",
+        prompt: "[IMG_0423] 다음 문장을 우리말로 해석하시오.",
+        source: "Her innate sense of adventure and curiosity guided her academic journey.",
+        words: "innate(타고난), sense of adventure and curiosity(모험심과 호기심)",
+        answer: "그녀의 타고난 모험심과 호기심은 그녀의 학문적 여정을 이끌었다.",
+        rubric: "핵심 어휘 및 주어-동사-목적어 관계 정확 해석",
+        criteria: [
+          { label: "타고난 모험심과 호기심", penalty: 2.0, keywords: ["타고난", "모험심", "호기심"], wrongPhrases: [] },
+          { label: "학문적 여정을 이끌었다", penalty: 2.0, keywords: ["학문", "여정", "이끌"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 24,
+        sheetId: "img_0424",
+        points: 4,
+        type: "조건부 영작",
+        prompt: "[IMG_0424] '그녀는 해수면 아래 15미터에서 생활하며 2주를 보냈다'를 spend + 시간 + V-ing 구문으로 영작하시오.",
+        source: "She spent two weeks ( 해수면 아래 15미터에서 생활하며 ).",
+        words: "living / 15 meters / beneath the ocean's surface",
+        answer: "living 15 meters beneath the ocean's surface",
+        rubric: "spend + 시간 + 동명사(living) 및 위치 부사구 정확성",
+        criteria: [
+          { label: "동명사 형태(living)", penalty: 2.0, keywords: ["living"], wrongPhrases: ["to live", "lived"] },
+          { label: "수심·위치 표현(15 meters beneath the ocean's surface)", penalty: 2.0, keywords: ["15 meters", "beneath", "surface"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 25,
+        sheetId: "img_0425",
+        points: 4,
+        type: "어법 고치기",
+        prompt: "[IMG_0425] 다음 문장에서 어법상 틀린 부분을 찾아 바르게 고치시오.",
+        source: "She aimed to shift NOAA's focus from exploiting the ocean's resources to prioritize ocean research and conservation.",
+        words: "from A to B 병렬 구조 확인",
+        answer: "prioritize → prioritizing",
+        rubric: "전치사 to 뒤 동명사 병렬(exploiting ~ prioritizing)로 수정",
+        criteria: [
+          { label: "오류 부분 지목(prioritize)", penalty: 1.5, keywords: ["prioritize"], wrongPhrases: [] },
+          { label: "동명사로 수정(prioritizing)", penalty: 2.5, keywords: ["prioritizing"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 26,
+        sheetId: "img_0426",
+        points: 4,
+        type: "단어배열·영작",
+        prompt: "[IMG_0426] '민간 부문으로 돌아가는 것은 얼에게 자신을 표현할 자유를 부여했다'를 영작하시오.",
+        source: "( 민간 부문으로 돌아가는 것은 ) granted Earle the freedom to express herself.",
+        words: "Returning / to / the private sector",
+        answer: "Returning to the private sector",
+        rubric: "동명사 주어(Returning to the private sector) 단수 취급 정확성",
+        criteria: [
+          { label: "동명사 주어(Returning to the private sector)", penalty: 4.0, keywords: ["returning", "private sector"], wrongPhrases: ["return to the private"] }
+        ]
+      },
+      {
+        id: 27,
+        sheetId: "img_0427",
+        points: 4,
+        type: "우리말 해석",
+        prompt: "[IMG_0427] 다음 문장을 우리말로 해석하시오.",
+        source: "For Earle, Mission Blue represents not only an organization, but also a movement.",
+        words: "represents(나타내다/의미하다), not only ~ but also ~",
+        answer: "얼에게 미션 블루는 조직일 뿐만 아니라 운동을 나타낸다.",
+        rubric: "not only ~ but also ~ 상관접속사 의미 정확 전달",
+        criteria: [
+          { label: "얼에게 미션 블루가 나타낸다/의미한다", penalty: 1.5, keywords: ["미션 블루", "나타낸", "의미", "대표"], wrongPhrases: [] },
+          { label: "조직일 뿐만 아니라 운동", penalty: 2.5, keywords: ["조직", "운동"], wrongPhrases: [] }
+        ]
+      },
+      {
+        id: 28,
+        sheetId: "img_0428",
+        points: 4,
+        type: "조건부 영작",
+        prompt: "[IMG_0428] '바다가 없는 지구를 상상해 보세요: 바다도 없고, 생명도 없습니다'를 영작하시오.",
+        source: "imagine ( 바다가 없는 지구 ): ( 바다도 없고, 생명도 없습니다 ).",
+        words: "Earth without it / No ocean / no life",
+        answer: "Earth without it: no ocean, no life",
+        rubric: "without it의 의미 및 대구 표현(no ocean, no life) 정확성",
+        criteria: [
+          { label: "바다가 없는 지구(Earth without it)", penalty: 2.0, keywords: ["earth without it"], wrongPhrases: [] },
+          { label: "대구 구문(no ocean, no life)", penalty: 2.0, keywords: ["no ocean", "no life"], wrongPhrases: [] }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. State Management & Filters
+    // =========================================================================
+    const GROUPS = [
+      { key: "all", label: "전체 20장" },
+      { key: "시험안내", label: "시험안내 (0400)" },
+      { key: "Lesson 2", label: "Lesson 2 (0401~0405)" },
+      { key: "Lesson 3", label: "Lesson 3 (0406~0421)" },
+      { key: "Lesson 4", label: "Lesson 4 (0422~0428)" }
+    ];
+
+    let state = {
+      activeTab: "study",              // 'study' | 'clozeMemo' | 'clozeTest' | 'mcq' | 'desc'
+      selectedGroup: "all",
+      selectedSheetId: "all",
+      globalInterlinear: false,
+      sheetViewModes: {},              // { [id]: 'english' | 'interlinear' | 'fullKorean' }
+      completedIds: JSON.parse(localStorage.getItem("ybm_eng2_final2_done") || "[]"),
+      mcqAnswers: {},
+      descInputs: {},                  // { [qId]: string }
+      descResults: {},                 // { [qId]: { earned, maxPoints, totalPenalty, issues: [] } }
+      descOpen: {}
+    };
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("ybm_eng2_final2_done", JSON.stringify(state.completedIds));
+      } catch (_) {
+        // Ignore storage quota or sandbox errors gracefully
+      }
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const total = WORKSHEETS.length;
+      const count = state.completedIds.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${pct}% (${count}/${total})`;
+    }
+
+    function toggleCompleted(id) {
+      const idx = state.completedIds.indexOf(id);
+      if (idx === -1) state.completedIds.push(id);
+      else state.completedIds.splice(idx, 1);
+      saveProgress();
+      renderFilters();
+      renderMain();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-2xs"
+          : "tab-btn shrink-0 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50";
+      });
+      renderMain();
+    }
+
+    function toggleGlobalInterlinear() {
+      state.globalInterlinear = !state.globalInterlinear;
+      const btn = document.getElementById("globalInterlinearBtn");
+      const label = document.getElementById("globalInterlinearLabel");
+
+      if (state.globalInterlinear) {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all bg-amber-400 text-slate-950 border-amber-500 shadow-2xs";
+        label.textContent = "전체 한줄 해석 ON";
+        WORKSHEETS.forEach(w => { state.sheetViewModes[w.id] = "interlinear"; });
+      } else {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100";
+        label.textContent = "전체 한줄 해석 OFF";
+        WORKSHEETS.forEach(w => { state.sheetViewModes[w.id] = "english"; });
+      }
+
+      if (state.activeTab !== "study") {
+        switchTab("study");
+      } else {
+        renderMain();
+      }
+    }
+
+    function setSheetViewMode(sheetId, mode) {
+      state.sheetViewModes[sheetId] = mode;
+      renderMain();
+    }
+
+    function selectGroup(gKey) {
+      state.selectedGroup = gKey;
+      state.selectedSheetId = "all";
+      renderFilters();
+      renderMain();
+    }
+
+    function selectSheet(sId) {
+      state.selectedSheetId = sId;
+      renderFilters();
+      renderMain();
+    }
+
+    function getVisibleSheets() {
+      return WORKSHEETS.filter(w => {
+        if (state.selectedSheetId !== "all") return w.id === state.selectedSheetId;
+        if (state.selectedGroup !== "all") return w.group === state.selectedGroup;
+        return true;
+      });
+    }
+
+    function renderFilters() {
+      const gBar = document.getElementById("groupFilterBar");
+      gBar.innerHTML = GROUPS.map(g => {
+        const active = state.selectedGroup === g.key && state.selectedSheetId === "all";
+        return `
+          <button onclick="selectGroup('${g.key}')"
+            class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition-all ${
+              active
+                ? "bg-slate-900 text-white shadow-2xs"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+            }">
+            ${g.label}
+          </button>
+        `;
+      }).join("");
+
+      const sBar = document.getElementById("sheetFilterBar");
+      const list = state.selectedGroup === "all"
+        ? WORKSHEETS
+        : WORKSHEETS.filter(w => w.group === state.selectedGroup);
+
+      sBar.innerHTML = list.map(w => {
+        const isSelected = state.selectedSheetId === w.id;
+        const isDone = state.completedIds.includes(w.id);
+        return `
+          <button onclick="selectSheet('${w.id}')"
+            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
+              isSelected
+                ? "bg-indigo-600 text-white font-bold shadow-2xs"
+                : isDone
+                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
+                  : "bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100"
+            }">
+            ${isDone ? '<span class="font-extrabold">✓</span>' : ""}
+            <span>${w.pillLabel}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. Formatting & Descriptive Grading Engine
+    // =========================================================================
+    function highlightText(en) {
+      return en.replace(/\[([^\]]+)\]/g, '<span class="hl-yellow">$1</span>');
+    }
+
+    function maskText(en) {
+      return en.replace(/\[([^\]]+)\]/g, (_, phrase) => {
+        const safe = phrase.replace(/"/g, "&quot;");
+        return `<span class="cloze-pill masked" onclick="toggleSingleCloze(this)" data-word="${safe}">[ 클릭하여 확인 ]</span>`;
+      });
+    }
+
+    function toggleSingleCloze(el) {
+      const word = el.getAttribute("data-word");
+      if (el.classList.contains("masked")) {
+        el.classList.remove("masked");
+        el.classList.add("revealed");
+        el.textContent = word;
+      } else {
+        el.classList.remove("revealed");
+        el.classList.add("masked");
+        el.textContent = "[ 클릭하여 확인 ]";
+      }
+    }
+
+    function setAllCloze(reveal) {
+      document.querySelectorAll(".cloze-pill").forEach(el => {
+        const word = el.getAttribute("data-word");
+        if (reveal) {
+          el.classList.remove("masked");
+          el.classList.add("revealed");
+          el.textContent = word;
+        } else {
+          el.classList.remove("revealed");
+          el.classList.add("masked");
+          el.textContent = "[ 클릭하여 확인 ]";
+        }
+      });
+    }
+
+    function normalizeForMatch(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[“”"]/g, '"')
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function evaluateDescriptiveQuestion(q, rawInput) {
+      const trimmed = (rawInput || "").trim();
+      if (!trimmed) {
+        return {
+          earned: 0,
+          maxPoints: q.points,
+          totalPenalty: q.points,
+          issues: [
+            {
+              label: "답안 미입력",
+              penalty: q.points,
+              reason: "답안 입력란이 비어 있어 문항 전체 배점이 감점되었습니다."
+            }
+          ]
+        };
+      }
+
+      const normInput = normalizeForMatch(trimmed);
+      const issues = [];
+      let penaltySum = 0;
+
+      q.criteria.forEach(c => {
+        const matchedKeyword = (c.keywords || []).some(kw =>
+          normInput.includes(normalizeForMatch(kw))
+        );
+        const matchedWrongPhrase = (c.wrongPhrases || []).some(wp =>
+          normInput.includes(normalizeForMatch(wp))
+        );
+
+        if (!matchedKeyword || matchedWrongPhrase) {
+          penaltySum += c.penalty;
+          issues.push({
+            label: c.label,
+            penalty: c.penalty,
+            reason: matchedWrongPhrase
+              ? `오답/어법 오류 표현("${c.wrongPhrases.find(wp => normInput.includes(normalizeForMatch(wp)))}")이 포함되었거나 기준 표현과 다릅니다.`
+              : `핵심 요소(${c.keywords.join(" / ")})가 누락되었거나 정확하지 않습니다.`
+          });
+        }
+      });
+
+      const cappedPenalty = Math.min(q.points, Number(penaltySum.toFixed(1)));
+      const earned = Math.max(0, Number((q.points - cappedPenalty).toFixed(1)));
+
+      return {
+        earned,
+        maxPoints: q.points,
+        totalPenalty: cappedPenalty,
+        issues
+      };
+    }
+
+    function handleDescInputChange(qId, val) {
+      state.descInputs[qId] = val;
+    }
+
+    function gradeSingleDesc(qId) {
+      const q = DESC_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      const inputEl = document.getElementById(`desc-input-${qId}`);
+      const val = inputEl ? inputEl.value : (state.descInputs[qId] || "");
+      state.descInputs[qId] = val;
+      state.descResults[qId] = evaluateDescriptiveQuestion(q, val);
+      renderMain();
+    }
+
+    function clearSingleDesc(qId) {
+      delete state.descInputs[qId];
+      delete state.descResults[qId];
+      renderMain();
+    }
+
+    // =========================================================================
+    // 6. Tab Renderers
+    // =========================================================================
+
+    // [Tab 1] 시험안내 & 지문정리
+    function renderStudyTab() {
+      const sheets = getVisibleSheets();
+
+      let examOverviewHtml = "";
+      if (state.selectedGroup === "all" || state.selectedGroup === "시험안내" || state.selectedSheetId === "img_0400") {
+        const info = WORKSHEETS[0].examGuide;
+        examOverviewHtml = `
+          <section class="bg-white rounded-2xl border border-indigo-200/90 shadow-xs overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-600 px-5 sm:px-7 py-4 text-white">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-extrabold">📌 2학년 영어Ⅱ · 2학기 2차고사 출제 안내 요약</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">총 32문항 (100점)</span>
+              </div>
+              <p class="text-xs sm:text-sm text-indigo-50 mt-1">${info.extraGuide}</p>
+            </div>
+            <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="font-extrabold text-indigo-800">① 선택형 구성</div>
+                <p class="text-slate-700 font-semibold">${info.mcqSummary}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="font-extrabold text-indigo-800">② 서술형 구성 및 유형</div>
+                <p class="text-slate-700 font-semibold">${info.descSummary}</p>
+                <p class="text-slate-600">유형: ${info.descTypes}</p>
+              </div>
+              <div class="md:col-span-2 p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-2">
+                <div class="font-extrabold text-amber-950">③ 교과서 범위 (12개 지문) &amp; 10월 모의고사 범위</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${info.textbookItems.map(item => `<span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-xs font-semibold text-slate-800">${item}</span>`).join("")}
+                </div>
+                <div class="pt-1 text-xs sm:text-sm font-extrabold text-indigo-900">
+                  10월 모의고사: ${info.mockItems} (21~24번, 29~39번)
+                </div>
+              </div>
+              <div class="md:col-span-2 p-4 rounded-xl bg-indigo-50/50 border border-indigo-200/80 space-y-2">
+                <div class="font-extrabold text-indigo-950">④ 10월 모의고사 (21~24, 29~39번) 핵심 출제 포인트</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700">
+                  ${MOCK_OCT_SCOPE.map(m => `
+                    <div class="bg-white border border-indigo-100 rounded-lg px-3 py-2">
+                      <span class="font-extrabold text-indigo-700">${m.no}</span> · <span>${m.topic}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const cardsHtml = sheets.map(w => {
+        const isDone = state.completedIds.includes(w.id);
+        const viewMode = state.sheetViewModes[w.id] || (state.globalInterlinear ? "interlinear" : "english");
+
+        let bodyHtml = "";
+        if (viewMode === "english") {
+          const fullEn = w.sentences.map(s => highlightText(s.en)).join(" ");
+          bodyHtml = `
+            <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 sm:p-5 text-sm sm:text-[15px] leading-[1.95] text-slate-800">
+              ${fullEn}
+            </div>
+          `;
+        } else if (viewMode === "interlinear") {
+          bodyHtml = `
+            <div class="border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden bg-white">
+              ${w.sentences.map((s, i) => `
+                <div class="p-3.5 sm:px-5 sm:py-3.5 hover:bg-slate-50/70 transition">
+                  <div class="flex items-start gap-2.5">
+                    <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold flex items-center justify-center">${i + 1}</span>
+                    <div class="flex-1 space-y-1.5">
+                      <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed">${highlightText(s.en)}</p>
+                      <p class="text-xs sm:text-[13.5px] text-indigo-800 bg-indigo-50/70 px-3 py-1.5 rounded-lg leading-relaxed font-medium">${s.ko}</p>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        } else {
+          const fullEn = w.sentences.map(s => highlightText(s.en)).join(" ");
+          const fullKo = w.sentences.map(s => s.ko).join(" ");
+          bodyHtml = `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 sm:p-5 text-sm sm:text-[15px] leading-[1.9] text-slate-800">
+                <div class="text-xs font-extrabold text-slate-500 mb-2">🇺🇸 영문 원문</div>
+                ${fullEn}
+              </div>
+              <div class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-4 sm:p-5 text-xs sm:text-[14px] leading-[1.9] text-slate-800">
+                <div class="text-xs font-extrabold text-amber-900 mb-2">🇰🇷 전체 한국어 해석</div>
+                ${fullKo}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-50 via-indigo-50/40 to-amber-50/40 px-5 sm:px-7 py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-extrabold">${w.code}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">${w.group}</span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${w.title}</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">${w.subtitle}</p>
+              </div>
+
+              <button onclick="toggleCompleted('${w.id}')"
+                class="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                  isDone
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                }">
+                <span class="w-4 h-4 rounded-sm flex items-center justify-center ${isDone ? "bg-white text-emerald-600" : "bg-slate-200 text-transparent"} font-black text-[11px]">✓</span>
+                <span>${isDone ? "학습 완료" : "학습 완료 체크"}</span>
+              </button>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-6">
+              <div class="border border-slate-200 rounded-xl overflow-hidden">
+                <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 text-xs font-extrabold text-slate-700">
+                  핵심 요약 &amp; 출제 포인트
+                </div>
+                <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+                  <div class="grid grid-cols-1 sm:grid-cols-12 px-4 py-3 gap-1 sm:gap-4">
+                    <div class="sm:col-span-3 font-bold text-slate-800">핵심 요지</div>
+                    <div class="sm:col-span-9 text-indigo-800 font-bold leading-relaxed">${w.summary.gist}</div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 px-4 py-3 gap-1 sm:gap-4">
+                    <div class="sm:col-span-3 font-bold text-slate-800">주요 어법·구문</div>
+                    <div class="sm:col-span-9 text-slate-700 leading-relaxed">${w.summary.grammar}</div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 px-4 py-3 gap-1 sm:gap-4">
+                    <div class="sm:col-span-3 font-bold text-slate-800">핵심 어휘·표현</div>
+                    <div class="sm:col-span-9 text-slate-700 leading-relaxed">${w.summary.vocab}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-sm sm:text-base font-extrabold text-slate-900">본문 &amp; 해석 보기</span>
+                  <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                    <button onclick="setSheetViewMode('${w.id}', 'english')"
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                        viewMode === "english" ? "bg-white text-indigo-700 shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                      }">
+                      영문 원문
+                    </button>
+                    <button onclick="setSheetViewMode('${w.id}', 'interlinear')"
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                        viewMode === "interlinear" ? "bg-white text-indigo-700 shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                      }">
+                      한줄 해석 (영-한)
+                    </button>
+                    <button onclick="setSheetViewMode('${w.id}', 'fullKorean')"
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                        viewMode === "fullKorean" ? "bg-white text-indigo-700 shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                      }">
+                      전체 해석
+                    </button>
+                  </div>
+                </div>
+
+                ${bodyHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return examOverviewHtml + cardsHtml;
+    }
+
+    // [Tab 2] 빈칸 암기
+    function renderClozeMemoTab() {
+      const sheets = getVisibleSheets();
+      return `
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="font-extrabold">🙈 빈칸 암기 모드:</span> 노란색 <span class="inline-block bg-amber-200 border border-amber-400 text-amber-900 text-[11px] px-2 py-0.5 rounded font-bold">[ 클릭하여 확인 ]</span> 버튼을 눌러 핵심 어구와 구문을 확인해 보세요.
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="setAllCloze(false)" class="px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">모두 가리기</button>
+            <button onclick="setAllCloze(true)" class="px-3 py-1.5 bg-white text-slate-700 border border-slate-300 text-xs font-bold rounded-xl hover:bg-slate-50 transition">모두 펼치기</button>
+          </div>
+        </div>
+      ` + sheets.map(w => {
+        const masked = w.sentences.map(s => maskText(s.en)).join(" ");
+        const koAll = w.sentences.map(s => s.ko).join(" ");
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${w.title}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">${w.summary.gist}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">클릭 암기</span>
+            </div>
+            <p class="text-sm sm:text-[15.5px] leading-[2.15] text-slate-800">${masked}</p>
+            <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-700">
+              <summary class="font-bold text-indigo-700 cursor-pointer select-none">🇰🇷 한국어 해석 보기</summary>
+              <p class="mt-2 leading-relaxed">${koAll}</p>
+            </details>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // [Tab 3] 빈칸 테스트
+    function renderClozeTestTab() {
+      const sheets = getVisibleSheets();
+      return `
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm text-emerald-950">
+          <span class="font-extrabold">✍️ 빈칸 테스트:</span> 빈칸에 알맞은 영어 어구를 직접 입력한 뒤 <b>[채점하기]</b>를 누르세요. 막힐 때는 <b>[첫 글자 힌트]</b>를 활용할 수 있습니다.
+        </div>
+      ` + sheets.map(w => {
+        let idx = 0;
+        const answers = [];
+        const testBody = w.sentences.map(s => {
+          return s.en.replace(/\[([^\]]+)\]/g, (_, phrase) => {
+            answers.push(phrase);
+            const cur = idx++;
+            const widthCh = Math.min(Math.max(phrase.length + 3, 10), 28);
+            return `
+              <span class="inline-flex items-center gap-1 my-0.5">
+                <input type="text" id="ctest-in-${w.id}-${cur}" placeholder="(${cur + 1})"
+                  style="width: ${widthCh}ch;"
+                  class="px-2 py-0.5 text-xs sm:text-sm font-bold text-indigo-900 bg-slate-50 border-b-2 border-indigo-400 rounded-t focus:outline-none focus:bg-indigo-50 transition" />
+                <span id="ctest-fb-${w.id}-${cur}" class="text-xs font-extrabold"></span>
+              </span>
+            `;
+          });
+        }).join(" ");
+
+        const encoded = encodeURIComponent(JSON.stringify(answers));
+        const koAll = w.sentences.map(s => s.ko).join(" ");
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${w.title}</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="showClozeHints('${w.id}', '${encoded}')"
+                  class="px-3 py-1.5 bg-amber-100 text-amber-900 text-xs font-bold rounded-lg hover:bg-amber-200 transition">
+                  첫 글자 힌트
+                </button>
+                <button onclick="gradeCloze('${w.id}', '${encoded}')"
+                  class="px-3.5 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-lg hover:bg-indigo-700 transition">
+                  채점하기
+                </button>
+                <button onclick="revealCloze('${w.id}', '${encoded}')"
+                  class="px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg hover:bg-slate-200 transition">
+                  정답 보기
+                </button>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-[15.5px] leading-[2.2] text-slate-800">${testBody}</p>
+            <div id="ctest-res-${w.id}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
+
+            <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-700">
+              <summary class="font-bold text-slate-700 cursor-pointer select-none">🇰🇷 한국어 해석 힌트 보기</summary>
+              <p class="mt-2 leading-relaxed">${koAll}</p>
+            </details>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function showClozeHints(sheetId, encoded) {
+      const answers = JSON.parse(decodeURIComponent(encoded));
+      answers.forEach((ans, i) => {
+        const el = document.getElementById(`ctest-in-${sheetId}-${i}`);
+        if (el && !el.value) {
+          el.placeholder = ans.split(" ").map(w => w[0] + "_".repeat(Math.max(w.length - 1, 1))).join(" ");
+        }
+      });
+    }
+
+    function gradeCloze(sheetId, encoded) {
+      const answers = JSON.parse(decodeURIComponent(encoded));
+      let correct = 0;
+      answers.forEach((ans, i) => {
+        const el = document.getElementById(`ctest-in-${sheetId}-${i}`);
+        const fb = document.getElementById(`ctest-fb-${sheetId}-${i}`);
+        const user = (el.value || "").trim().toLowerCase().replace(/[.,!?"'()]/g, "");
+        const target = ans.trim().toLowerCase().replace(/[.,!?"'()]/g, "");
+        if (user === target) {
+          correct++;
+          el.className = "px-2 py-0.5 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border-b-2 border-emerald-500 rounded-t";
+          fb.innerHTML = '<span class="text-emerald-600">⭕</span>';
+        } else {
+          el.className = "px-2 py-0.5 text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border-b-2 border-rose-500 rounded-t";
+          fb.innerHTML = `<span class="text-rose-600">❌(${ans})</span>`;
+        }
+      });
+      const res = document.getElementById(`ctest-res-${sheetId}`);
+      res.classList.remove("hidden");
+      res.className = correct === answers.length
+        ? "p-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200"
+        : "p-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200";
+      res.textContent = `채점 결과: ${answers.length}개 중 ${correct}개 정답!`;
+    }
+
+    function revealCloze(sheetId, encoded) {
+      const answers = JSON.parse(decodeURIComponent(encoded));
+      answers.forEach((ans, i) => {
+        const el = document.getElementById(`ctest-in-${sheetId}-${i}`);
+        const fb = document.getElementById(`ctest-fb-${sheetId}-${i}`);
+        el.value = ans;
+        el.className = "px-2 py-0.5 text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-50 border-b-2 border-indigo-500 rounded-t";
+        fb.innerHTML = "";
+      });
+    }
+
+    // [Tab 4] 객관식 (5지선다 ①~⑤ 통일)
+    function renderMcqTab() {
+      const visibleIds = new Set(getVisibleSheets().map(w => w.id));
+      const filtered = MCQ_QUESTIONS.filter(q => visibleIds.has(q.sheetId));
+      const answeredCount = Object.keys(state.mcqAnswers).length;
+      const correctCount = MCQ_QUESTIONS.filter(q => state.mcqAnswers[q.id] === q.answer).length;
+
+      return `
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">📝 내신 대비 5지선다 객관식 (${filtered.length}문항 표시 중)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">5개 선택지(①~⑤) 중 하나를 클릭하면 즉시 채점, 해설 및 지문 근거가 표시됩니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 bg-indigo-50 text-indigo-700 text-xs font-extrabold rounded-xl border border-indigo-100">
+              누적 정답: ${correctCount} / ${MCQ_QUESTIONS.length} (응시 ${answeredCount}문항)
+            </span>
+            <button onclick="resetMcq()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+              초기화
+            </button>
+          </div>
+        </div>
+      ` + filtered.map(q => {
+        const picked = state.mcqAnswers[q.id];
+        const done = picked !== undefined;
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900 text-white text-xs font-extrabold rounded-lg">문항 ${q.id}</span>
+                <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold rounded-lg">${q.sheetId.toUpperCase()}</span>
+                <span class="px-2.5 py-1 bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold rounded-lg">${q.type}</span>
+              </div>
+              ${done ? (
+                picked === q.answer
+                  ? '<span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">⭕ 정답</span>'
+                  : '<span class="text-xs font-extrabold text-rose-700 bg-rose-50 px-3 py-1 rounded-full">❌ 오답</span>'
+              ) : ""}
+            </div>
+
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 whitespace-pre-line">${q.question}</h3>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-[14.5px] leading-[1.85] text-slate-800 whitespace-pre-line">
+              ${q.context}
+            </div>
+
+            <div class="space-y-2">
+              ${q.options.map((opt, idx) => {
+                let cls = "bg-white border-slate-200 text-slate-700 hover:bg-slate-50";
+                if (done) {
+                  if (idx === q.answer) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-1 ring-emerald-500";
+                  else if (idx === picked) cls = "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+                  else cls = "bg-slate-50 border-slate-200 text-slate-400";
+                }
+                return `
+                  <button onclick="pickMcq(${q.id}, ${idx})"
+                    class="w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition-all ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${done ? `
+              <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-2">
+                <div class="font-extrabold text-indigo-950">💡 정답 및 해설</div>
+                <div>${q.explanation}</div>
+                <div class="pt-2 border-t border-indigo-200/70 text-xs space-y-1">
+                  <div class="font-bold text-slate-900">📌 본문 근거: <span class="font-semibold text-indigo-900">${q.evidenceEn}</span></div>
+                  <div class="text-slate-700">🇰🇷 해석: ${q.evidenceKo}</div>
+                </div>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function pickMcq(qId, optIdx) {
+      state.mcqAnswers[qId] = optIdx;
+      renderMain();
+    }
+
+    function resetMcq() {
+      state.mcqAnswers = {};
+      renderMain();
+    }
+
+    // [Tab 5] 서술형 (직접 입력 + 채점하기 + 틀린 부분 및 감점 점수 상세 표시)
+    function renderDescTab() {
+      const visibleIds = new Set(getVisibleSheets().map(w => w.id));
+      const filtered = DESC_QUESTIONS.filter(q => visibleIds.has(q.sheetId));
+
+      const filteredMax = filtered.reduce((acc, q) => acc + q.points, 0);
+      const filteredEarned = filtered.reduce((acc, q) => {
+        const res = state.descResults[q.id];
+        return acc + (res ? res.earned : 0);
+      }, 0);
+      const filteredPenalty = filtered.reduce((acc, q) => {
+        const res = state.descResults[q.id];
+        return acc + (res ? res.totalPenalty : 0);
+      }, 0);
+
+      return `
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shadow-2xs">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">🖊️ 내신 대비 서술형 자동 채점 (${filtered.length}문항 표시 중)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">답안을 입력하고 <b>[채점하기]</b>를 누르면 틀린 부분과 감점 점수(-점)를 항목별로 알려줍니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1.5 bg-indigo-50 text-indigo-800 text-xs font-extrabold rounded-xl border border-indigo-200">
+              획득 점수: ${filteredEarned.toFixed(1)} / ${filteredMax}점
+            </span>
+            <span class="px-3 py-1.5 bg-rose-50 text-rose-700 text-xs font-extrabold rounded-xl border border-rose-200">
+              총 감점: -${filteredPenalty.toFixed(1)}점
+            </span>
+            <button onclick="gradeAllVisibleDesc()" class="px-3.5 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700 transition">
+              표시 문항 전체 채점
+            </button>
+            <button onclick="toggleAllDesc()" class="px-3 py-1.5 bg-slate-100 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-200 transition">
+              모범답안 전체 열기/닫기
+            </button>
+          </div>
+        </div>
+      ` + filtered.map(q => {
+        const open = !!state.descOpen[q.id];
+        const userVal = state.descInputs[q.id] || "";
+        const graded = state.descResults[q.id];
+
+        let feedbackHtml = "";
+        if (graded) {
+          const isPerfect = graded.issues.length === 0 && graded.totalPenalty === 0;
+          feedbackHtml = `
+            <div class="p-4 rounded-xl border space-y-2.5 text-xs sm:text-sm ${
+              isPerfect
+                ? "bg-emerald-50/90 border-emerald-300 text-emerald-950"
+                : "bg-rose-50/75 border-rose-200 text-slate-900"
+            }">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-extrabold">
+                  ${isPerfect ? "✅ 감점 없이 만점입니다!" : "🔍 채점 결과 — 틀린 부분 및 감점 내역"}
+                </div>
+                <div class="flex items-center gap-2 font-extrabold">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-indigo-800">
+                    점수: ${graded.earned.toFixed(1)} / ${graded.maxPoints}점
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-white border border-rose-200 text-rose-700">
+                    감점: -${graded.totalPenalty.toFixed(1)}점
+                  </span>
+                </div>
+              </div>
+
+              ${isPerfect
+                ? `<p class="text-emerald-900 font-medium">핵심 조건, 키워드, 어법 요소를 모두 충족했습니다.</p>`
+                : `
+                  <ul class="space-y-1.5 pt-1">
+                    ${graded.issues.map(iss => `
+                      <li class="bg-white/90 border border-rose-200/80 rounded-lg px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                        <div>
+                          <span class="font-extrabold text-rose-700">❌ ${iss.label}:</span>
+                          <span class="text-slate-700 ml-1">${iss.reason}</span>
+                        </div>
+                        <span class="shrink-0 font-extrabold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">-${iss.penalty.toFixed(1)}점</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                `
+              }
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900 text-white text-xs font-extrabold rounded-lg">서술형 ${q.id}</span>
+                <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold rounded-lg">${q.sheetId.toUpperCase()}</span>
+                <span class="px-2.5 py-1 bg-purple-50 text-purple-800 border border-purple-200 text-xs font-bold rounded-lg">${q.type}</span>
+                <span class="px-2.5 py-1 bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold rounded-lg">배점 ${q.points}점</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="gradeSingleDesc(${q.id})"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-2xs">
+                  채점하기
+                </button>
+                <button onclick="toggleDesc(${q.id})"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    open ? "bg-slate-200 text-slate-800" : "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
+                  }">
+                  ${open ? "모범답안 숨기기 ▲" : "모범답안 보기 ▼"}
+                </button>
+                <button onclick="clearSingleDesc(${q.id})"
+                  class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                  초기화
+                </button>
+              </div>
+            </div>
+
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">${q.prompt}</h3>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-[14.5px] leading-[1.85] text-slate-800 whitespace-pre-line">
+              ${q.source}
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-amber-950">
+              <span class="font-extrabold">📌 &lt;조건 / 힌트&gt;:</span> ${q.words}
+            </div>
+
+            <textarea id="desc-input-${q.id}" rows="2"
+              oninput="handleDescInputChange(${q.id}, this.value)"
+              placeholder="여기에 답안을 직접 입력하세요..."
+              class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition">${userVal}</textarea>
+
+            ${feedbackHtml}
+
+            <div class="${open ? "" : "hidden"} p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1.5 text-xs sm:text-sm">
+              <div class="font-extrabold text-emerald-950">✅ 모범 답안</div>
+              <div class="p-3 bg-white rounded-lg border border-emerald-200 font-bold text-slate-900 select-all">${q.answer}</div>
+              <div class="text-emerald-900"><span class="font-bold">📋 채점 기준:</span> ${q.rubric}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function gradeAllVisibleDesc() {
+      const visibleIds = new Set(getVisibleSheets().map(w => w.id));
+      DESC_QUESTIONS.filter(q => visibleIds.has(q.sheetId)).forEach(q => {
+        const inputEl = document.getElementById(`desc-input-${q.id}`);
+        const val = inputEl ? inputEl.value : (state.descInputs[q.id] || "");
+        state.descInputs[q.id] = val;
+        state.descResults[q.id] = evaluateDescriptiveQuestion(q, val);
+      });
+      renderMain();
+    }
+
+    function toggleDesc(id) {
+      state.descOpen[id] = !state.descOpen[id];
+      renderMain();
+    }
+
+    function toggleAllDesc() {
+      const anyClosed = DESC_QUESTIONS.some(q => !state.descOpen[q.id]);
+      DESC_QUESTIONS.forEach(q => { state.descOpen[q.id] = anyClosed; });
+      renderMain();
+    }
+
+    // =========================================================================
+    // 7. Main Render Loop & Initialization
+    // =========================================================================
+    function renderMain() {
+      const main = document.getElementById("appMain");
+      switch (state.activeTab) {
+        case "study":
+          main.innerHTML = renderStudyTab();
+          break;
+        case "clozeMemo":
+          main.innerHTML = renderClozeMemoTab();
+          break;
+        case "clozeTest":
+          main.innerHTML = renderClozeTestTab();
+          break;
+        case "mcq":
+          main.innerHTML = renderMcqTab();
+          break;
+        case "desc":
+          main.innerHTML = renderDescTab();
+          break;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateProgressBar();
+      renderFilters();
+      renderMain();
+    });
+  </script>
+</body>
+</html>
